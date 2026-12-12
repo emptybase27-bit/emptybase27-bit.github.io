@@ -4757,7 +4757,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     busy = true;
     return Promise.all([
       DB.from('site_games').select('id,name,version,size,size_mb,android,min_ram_gb,link,description,image_url,category,sort_order,created_at,is_exclusive,exclusive_at,device_tags').order('sort_order', { ascending: true }),
-      DB.from('hb_game_media').select('id,game_id,kind,url,poster_url,caption,sort_order').order('sort_order', { ascending: true }),
+      DB.from('hb_game_media').select('id,game_id,kind,url,poster_url,caption,sort_order,is_active').eq('is_active', true).order('sort_order', { ascending: true }),
       DB.from('game_rating_stats').select('game_id,avg_rating,rating_count'),
       DB.from('hb_exclusives').select('id,title,body,image_url,game_id,kind,publish_at').order('publish_at', { ascending: false }).limit(20),
       DB.from('hb_dev_badges').select('id,code,label,icon,color,sort_order,is_active').order('sort_order'),
