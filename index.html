@@ -3403,7 +3403,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function(){
 'use strict';
 var db=null, state={user:null,games:[],stats:{},mine:{},favs:{},booted:false,onlyFavs:false};
-function norm(t){return String(t||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ؤئ]/g,'ء').replace(/[\u064B-\u0652\u0640]/g,'').replace(/\s+/g,' ').trim();}
+function norm(t){return String(t||'').toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[ؤئ]/g,'ء').replace(/[\u064B-\u0652\u0640]/g,'').replace(/[^\u0600-\u06FFa-z0-9 ]+/g,' ').replace(/\s+/g,' ').trim();}
 function q(s,r){return (r||document).querySelector(s);}
 function qa(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;}
@@ -3418,6 +3418,8 @@ function findCard(g){
   var cards=qa('#games .game-card'), n=norm(g.name);
   var hit=cards.filter(function(c){var t=q('.game-title',c);return t&&norm(t.textContent)===n;})[0];
   if(hit)return hit;
+  var part=cards.filter(function(c){var t=q('.game-title',c),ct=t?norm(t.textContent):'';return ct&&n&&(ct.indexOf(n)===0||n.indexOf(ct)===0);})[0];
+  if(part)return part;
   for(var i=0;i<RULES.length;i++){ if(RULES[i][0].test(n)){
     var f=cards.filter(function(c){return RULES[i][0].test(norm((c.dataset.search||'')+' '+(c.innerText||'')));})[0];
     if(f)return f; } }
@@ -3474,6 +3476,7 @@ function loadMine(){
     state.mine={}; state.favs={};
     (res[0].data||[]).forEach(function(r){ state.mine[r.game_id]=r.rating; });
     (res[1].data||[]).forEach(function(r){ state.favs[r.game_id]=true; });
+    writeFavCache();
   });
 }
 function rate(id,v){
@@ -3498,41 +3501,65 @@ function toggleFav(id){
     paintCard(id); applyFavFilter();
   });
 }
-function applyFavFilter(){
-  var cards=qa('#games .game-card');
-  var note=q('#hb-fav-note');
-  if(!state.onlyFavs){ cards.forEach(function(c){ c.classList.remove('hb-hidden'); }); if(note)note.remove(); return; }
-  var shown=0;
-  cards.forEach(function(c){
-    var keep=!!state.favs[c.dataset.gameId];
-    c.classList.toggle('hb-hidden',!keep); if(keep)shown++;
-  });
-  if(!note){
-    note=el('div',''); note.id='hb-fav-note';
-    var wrap=el('div','hb-fav-note');
-    wrap.appendChild(el('span','','ألعابك المفضلة ('+shown+')'));
-    var btn=el('button','hb-fav-all','عرض كل الألعاب'); btn.type='button';
-    btn.addEventListener('click',function(){ state.onlyFavs=false; applyFavFilter(); });
-    wrap.appendChild(btn);
-    var grid=q('#games .games-grid');
-    if(grid&&grid.parentNode)grid.parentNode.insertBefore(wrap,grid);
-    else q('#games').appendChild(wrap);
-  } else {
-    var s=q('#hb-fav-note span'); if(s)s.textContent='ألعابك المفضلة ('+shown+')';
-  }
-  if(shown===0){
-    var empty=el('p','hb-fav-empty','مفيش ألعاب في المفضلة لسه. اضغط القلب على أي لعبة.');
-    q('#hb-fav-note').appendChild(empty);
-  } else { var e2=q('.hb-fav-empty'); if(e2)e2.remove(); }
+function favCacheKey(){return 'hb_favs_v1';}
+function readFavCache(){try{var raw=localStorage.getItem(favCacheKey());if(!raw)return;var o=JSON.parse(raw);if(o&&o.ids&&(!state.user||o.uid===state.user.id)){state.favs={};o.ids.forEach(function(id){state.favs[id]=true;});}}catch(e){}}
+function writeFavCache(){try{if(!state.user)return;localStorage.setItem(favCacheKey(),JSON.stringify({uid:state.user.id,ids:Object.keys(state.favs||{})}));}catch(e){}}
+function favSection(){
+  var sec=q('#hb-fav-sec');
+  if(sec)return sec;
+  sec=el('section','hb-fav-sec'); sec.id='hb-fav-sec'; sec.hidden=true;
+  var head=el('div','hb-fav-head');
+  head.appendChild(el('h2','hb-fav-title','ألعابي المفضلة'));
+  var cnt=el('span','hb-fav-count',''); cnt.id='hb-fav-count'; head.appendChild(cnt);
+  var btn=el('button','hb-fav-all','عرض كل الألعاب'); btn.type='button';
+  btn.addEventListener('click',function(){ sec.hidden=true; });
+  head.appendChild(btn);
+  sec.appendChild(head);
+  var list=el('div','hb-fav-list'); list.id='hb-fav-list'; sec.appendChild(list);
+  var games=q('#games');
+  if(games&&games.parentNode)games.parentNode.insertBefore(sec,games);
+  return sec;
 }
+function renderFavs(){
+  var sec=favSection(), list=q('#hb-fav-list'), cnt=q('#hb-fav-count');
+  if(!list)return;
+  var games=Object.keys(state.favs||{}).map(function(id){return state.games.filter(function(g){return g.id===id;})[0];}).filter(Boolean);
+  list.innerHTML='';
+  if(cnt)cnt.textContent=games.length?('('+games.length+')'):'';
+  if(!games.length){
+    list.appendChild(el('p','hb-fav-empty','مفيش ألعاب في المفضلة لسه. اضغط القلب على أي لعبة.'));
+    return;
+  }
+  games.forEach(function(g){
+    var card=findCard(g);
+    var row=el('div','hb-fav-row'); row.dataset.gameId=g.id;
+    var im=el('img','hb-fav-img'); im.alt=g.name; im.loading='lazy'; im.decoding='async';
+    var src=card?q('img',card):null;
+    if(src&&src.src)im.src=src.src;
+    row.appendChild(im);
+    var meta=el('div','hb-fav-meta');
+    meta.appendChild(el('p','hb-fav-name',g.name));
+    row.appendChild(meta);
+    var dl=el('a','hb-fav-dl'); dl.href='#games';
+    var a=card?q('.download-btns a',card):null;
+    if(a&&a.getAttribute('href')){dl.href=a.getAttribute('href');dl.target='_blank';dl.rel='noopener noreferrer';}
+    dl.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 10.5l4 4 4-4"/><path d="M5 19.5h14"/></svg><span>تحميل</span>';
+    row.appendChild(dl);
+    var rm=el('button','hb-fav-rm','إزالة'); rm.type='button';
+    rm.addEventListener('click',function(){ toggleFav(g.id); });
+    row.appendChild(rm);
+    list.appendChild(row);
+  });
+}
+function applyFavFilter(){ renderFavs(); }
 function addNav(){
   var nav=q('header nav')||q('nav'); if(!nav||q('#hb-fav-link'))return;
   var a=el('a','hb-fav-link','ألعابي المفضلة'); a.href='#games'; a.id='hb-fav-link';
   a.addEventListener('click',function(ev){
     ev.preventDefault();
     if(!state.user){ needLogin(); return; }
-    state.onlyFavs=true; applyFavFilter();
-    var g=q('#games'); if(g)g.scrollIntoView({behavior:'smooth',block:'start'});
+    renderFavs();
+    var sec=q('#hb-fav-sec'); if(sec){ sec.hidden=false; sec.scrollIntoView({behavior:'smooth',block:'start'}); }
   });
   nav.appendChild(a);
 }
@@ -3546,8 +3573,8 @@ function bind(){
 }
 function boot(){
   db=window.hbSupabase;
-  db.auth.getSession().then(function(s){ state.user=(s&&s.data&&s.data.session)?s.data.session.user:null; return loadAll(); });
-  db.auth.onAuthStateChange(function(_e,s){ state.user=s?s.user:null; loadMine().then(paintAll); });
+  db.auth.getSession().then(function(s){ state.user=(s&&s.data&&s.data.session)?s.data.session.user:null; readFavCache(); return loadAll(); });
+  db.auth.onAuthStateChange(function(ev,s){ if(ev==='SIGNED_OUT'){ state.user=null; state.mine={}; state.favs={}; writeFavCache(); paintAll(); return; } if(!s){ return; } state.user=s.user; loadMine().then(paintAll); });
   bind(); addNav();
 }
 function loadAll(){
@@ -5652,6 +5679,22 @@ footer{background:#01060f!important;border-top:1px solid rgba(70,130,255,.18)!im
 #hb-top .hb-top-name{color:#fff!important}
 #hb-top .hb-top-count{color:#9db0d4!important}
 #hb-top .hb-top-dl{background:linear-gradient(120deg,#2fe06b,#00a844)!important;color:#04180c!important;box-shadow:0 8px 18px rgba(0,200,83,.24)!important}
+/* ---------- one favourites list ---------- */
+.hb-fav-sec{max-width:1220px;margin:18px auto 0;padding:0 4%;box-sizing:border-box}
+.hb-fav-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.hb-fav-title{margin:0;font-size:1.05rem;font-weight:900;color:#fff}
+.hb-fav-count{font-size:.8rem;color:#9db0d4;font-weight:800}
+.hb-fav-all{margin-inline-start:auto;background:rgba(70,130,255,.14);border:1px solid rgba(70,130,255,.3);color:#cfe0ff;border-radius:10px;padding:7px 12px;font-size:12px;font-weight:800;cursor:pointer}
+.hb-fav-list{display:flex;flex-direction:column;gap:9px}
+.hb-fav-row{display:flex;align-items:center;gap:10px;background:#0d1a33;border:1px solid rgba(70,130,255,.13);border-radius:14px;padding:9px 10px}
+.hb-fav-img{width:52px;height:52px;border-radius:12px;object-fit:cover;flex:0 0 auto;background:#0a1226}
+.hb-fav-meta{flex:1 1 auto;min-width:0}
+.hb-fav-name{margin:0;color:#fff;font-size:.88rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb-fav-dl{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:8px 12px;border-radius:11px;font-weight:900;font-size:.78rem;text-decoration:none;color:#04180c;background:linear-gradient(120deg,#2fe06b,#00a844);box-shadow:0 8px 18px rgba(0,200,83,.24)}
+.hb-fav-dl svg{width:15px;height:15px}
+.hb-fav-rm{flex:0 0 auto;background:rgba(255,90,110,.1);border:1px solid rgba(255,90,110,.3);color:#ff9ba7;border-radius:11px;padding:9px 12px;font-size:.76rem;font-weight:800;cursor:pointer}
+.hb-fav-empty{margin:0;padding:12px 14px;border:1px dashed rgba(70,130,255,.28);border-radius:14px;color:#9db0d4;font-size:.82rem}
+@media(max-width:520px){.hb-fav-sec{padding:0 10px}.hb-fav-img{width:44px;height:44px}.hb-fav-dl{padding:7px 9px;font-size:.72rem}.hb-fav-rm{padding:8px 9px;font-size:.72rem}}
 /* other panels */
 .tools-panel,.request-panel{background:linear-gradient(145deg,rgba(10,20,44,.96),rgba(6,12,28,.96))!important;border-color:rgba(70,130,255,.2)!important;box-shadow:0 16px 40px rgba(0,0,0,.35)!important}
 .search-box,.request-fields input,.request-fields textarea,.request-fields select{background:#050f26!important;border-color:rgba(70,130,255,.24)!important;color:#eaf1ff!important}
