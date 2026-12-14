@@ -1869,6 +1869,7 @@ function sendGameRequest() {
   var CIVIL_WORDS=['مش شغال','الرابط','تحميل','مش لاقي','مش موجود','غلط','مشكله','باظ','واقف','مش بيفتح','مش بتحمل','عايز','عاوز','محتاج','فين','ازاي','ليه','امتى','سعر','مجاني','بكام','طلب','اقتراح','اقترح','ضيف','اضف','مش فاهم','مش واضح'];
   var NEG_WORDS=['وحش','سيء','سيئه','بايع','تعبان','مقرف','مزعج','سخيف','تافه','ركيك','مش نافع','مش مفيد','مش عاجبني','مش حلو','ضعيف','اسوا','أسوأ','مفيش فايدة','مفيش فايده','خايب','زفت','ملوش لازمة','ملوش لازمه','مضيعة وقت'];
   var SITE_TOPIC=['لعبه','العاب','تحميل','رابط','قسم','طلب','تحديث','خبر','تقييم','مفضله','مفضلة'];
+  var STRONG_NEG=['اسوا','أسوأ','زفت','خايب','مفيش فايدة','مفيش فايده','ملوش لازمة','ملوش لازمه','مضيعة وقت','مش نافع','مش مفيد','فاشل'];
   function abuseLevel(q){
     var n=norm(q);
     if(!n)return 0;
@@ -1877,14 +1878,11 @@ function sendGameRequest() {
     var strong=0;
     for(var i=0;i<INSULT_ROOTS.length;i++){if(n.indexOf(norm(INSULT_ROOTS[i]))>=0){strong++;}}
     if(strong&&!civil)return 2;
-    var hasYou=n.indexOf('انت')>=0||n.indexOf('انتي')>=0||n.indexOf('انتو')>=0;
-    var neg=false;
-    for(var j=0;j<NEG_WORDS.length;j++){if(n.indexOf(norm(NEG_WORDS[j]))>=0){neg=true;break;}}
-    var topic=false;
-    for(var t=0;t<SITE_TOPIC.length;t++){if(n.indexOf(norm(SITE_TOPIC[t]))>=0){topic=true;break;}}
-    if(hasYou&&neg&&!topic)return 1;
-    var direct=n.indexOf('انت')>=0||n.indexOf('انتي')>=0||n.indexOf('يا مساعد')>=0||n.indexOf('يا بوت')>=0;
+    var direct=n.indexOf('انت')>=0||n.indexOf('انتي')>=0||n.indexOf('انتو')>=0||n.indexOf('يا مساعد')>=0||n.indexOf('يا بوت')>=0;
     var asks=/\?|ازاي|ليه|فين|ايه|ممكن|مش فاهم|عايز|عاوز/.test(n);
+    var heavy=false;
+    for(var s=0;s<STRONG_NEG.length;s++){if(n.indexOf(norm(STRONG_NEG[s]))>=0){heavy=true;break;}}
+    if(direct&&heavy&&!civil)return 2;
     if(direct&&!asks&&n.split(' ').length<=10)return 1;
     return 0;
   }
