@@ -3917,9 +3917,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  function openFromQuery() {
  var m = /[?&]game=([0-9a-f-]{36})/i.exec(String(location.search || ''));
  if (!m) return false;
- var id = m[1];
+ var id = m[1], tries = 0;
  try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
- setTimeout(function () { location.hash = '#game-' + id; }, 600);
+ var go = function () {
+ tries++;
+ var g = null;
+ try { g = gameById(id); } catch (e) {}
+ if (g) { try { openPreview(id); } catch (e) {} return; }
+ if (tries < 25) setTimeout(go, 300);
+ };
+ setTimeout(go, 300);
  return true;
  }
  function hookNoteLinks() {
