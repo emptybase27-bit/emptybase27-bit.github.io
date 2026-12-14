@@ -3953,7 +3953,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   function arNum(n) { try { return Number(n || 0).toLocaleString('ar-EG'); } catch (e) { return String(n || 0); } }
   function slugFor(t) { return 'g-' + encodeURIComponent(clean(t)); }
   function siteBase() { return location.origin + location.pathname; }
-  function shareUrlFor(t) { return siteBase() + '#' + slugFor(t); }
+  function shareUrlFor(t) {
+    var c = cardFor(t);
+    var id = c && c.dataset ? (c.dataset.gameId || '') : '';
+    if (id) return 'https://emptybase27-bit.github.io/g/' + id.slice(0, 8) + '.html';
+    return siteBase() + '#' + slugFor(t);
+  }
   function cards() { return Array.prototype.slice.call(document.querySelectorAll('#games .game-card')); }
   function titleOf(card) {
     var el = card ? card.querySelector('.game-title') : null;
@@ -5483,7 +5488,23 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     var h = String(location.hash || '');
     var m = /#game-([0-9a-f-]{36})/i.exec(h);
     if (m) { setTimeout(function () { openPreview(m[1]); }, 900); return true; }
+    var legacy = /^#g-(.+)$/.exec(h);
+    if (legacy) {
+      var t = '';
+      try { t = decodeURIComponent(legacy[1]); } catch (e) { t = legacy[1]; }
+      var c = cardFor(t);
+      var id = c && c.dataset ? (c.dataset.gameId || '') : '';
+      if (id) { setTimeout(function () { openPreview(id); }, 900); return true; }
+    }
     return false;
+  }
+  function openFromQuery() {
+    var m = /[?&]game=([0-9a-f-]{36})/i.exec(String(location.search || ''));
+    if (!m) return false;
+    var id = m[1];
+    setTimeout(function () { openPreview(id); }, 900);
+    try { history.replaceState(null, '', location.pathname + location.hash); } catch (e) {}
+    return true;
   }
   function hookNoteLinks() {
     var prev = window.hbOpenNoteLink;
@@ -5500,7 +5521,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     if (ready) return;
     if (!window.hbSupabase) return;
     DB = window.hbSupabase; ready = true;
-    mountSections(); hookNoteLinks(); openFromHash();
+    mountSections(); hookNoteLinks(); openFromHash(); openFromQuery();
     document.addEventListener('hambooza:games-updated', function () { decorateCards(); });
     var grid = document.querySelector('#games .games-grid');
     if (grid) new MutationObserver(function () {
