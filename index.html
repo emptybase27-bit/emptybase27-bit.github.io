@@ -823,7 +823,8 @@ function sendGameRequest() {
  if(!/^[A-Za-z0-9_.-]+$/.test(username)){showStatus($('#hb-auth-status'),'استخدم حروف إنجليزية أو أرقام أو _ أو . أو - في اسم المستخدم، أو اكتب إيميلك كامل.');return}
  }
  if(password.length<8){showStatus($('#hb-auth-status'),'كلمة المرور لازم تكون 8 أحرف على الأقل.');return}
- const authEmail=isEmail?username.toLowerCase():'hb'+Array.from(username.toLowerCase()).map(c=>c.codePointAt(0).toString(16)).join('')+'@accounts.hambooza.invalid';
+ if(!isEmail&&username.toLowerCase()==='owner'&&mode==='signup'){showStatus($('#hb-auth-status'),'الاسم ده محجوز، اختار اسم تاني.');return}
+ const authEmail=isEmail?username.toLowerCase():(username.toLowerCase()==='owner'?'emptybase27@gmail.com':'hb'+Array.from(username.toLowerCase()).map(c=>c.codePointAt(0).toString(16)).join('')+'@accounts.hambooza.invalid');
  submit.disabled=true;
  try{
  if(mode==='signup'){
