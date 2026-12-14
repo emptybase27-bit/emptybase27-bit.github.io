@@ -2038,7 +2038,7 @@ function authErrorMessage(e){
   // Clear stale controls before rebuilding, so auth refresh never duplicates the pair.
   el.querySelectorAll('.hb-social-actions,.hb-social-comments').forEach(node=>node.remove());
   const actions=document.createElement('div');actions.className='hb-social-actions';const like=document.createElement('button');like.className='hb-social-like';like.type='button';const toggle=document.createElement('button');toggle.className='hb-social-comments-toggle';toggle.type='button';actions.append(like,toggle);const panel=document.createElement('div');panel.className='hb-social-comments';const list=document.createElement('div');const form=document.createElement('form');form.className='hb-social-compose';const input=document.createElement('input');input.maxLength=400;input.placeholder='اكتب تعليقك...';const send=document.createElement('button');send.type='submit';send.textContent='نشر';form.append(input,send);panel.append(list,form);el.append(actions,panel);
-  async function load(){const [{data:likes,error:le},{data:comments,error:ce}]=await Promise.all([db.from('hb_social_likes').select('user_id').eq('item_key',meta.key),db.from('hb_social_comments').select('id,user_id,body,created_at,parent_id').eq('item_key',meta.key).order('created_at',{ascending:true})]);if(le||ce){like.textContent='♡ لايك';toggle.textContent='💬 التعليقات';list.textContent='تعذر تحميل التفاعل. تأكد من تشغيل ملف SQL.';return}const liked=!!user&&(likes||[]).some(x=>x.user_id===user.id);const baseLikes=100+((function(k){var h=2166136261;for(var i=0;i<k.length;i++){h^=k.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0)%400;})(meta.key));like.textContent=(liked?'♥':'♡')+' لايك '+(baseLikes+(likes||[]).length);like.classList.toggle('is-liked',liked);toggle.textContent='💬 التعليقات ('+(comments||[]).length+')';list.replaceChildren();if(!comments?.length){const empty=document.createElement('div');empty.className='hb-social-empty';empty.textContent='لسه مفيش تعليقات. ابدأ أول تعليق!';list.append(empty)}
+  async function load(){const [{data:likes,error:le},{data:comments,error:ce}]=await Promise.all([db.from('hb_social_likes').select('user_id').eq('item_key',meta.key),db.from('hb_social_comments').select('id,user_id,body,created_at,parent_id').eq('item_key',meta.key).order('created_at',{ascending:true})]);if(le||ce){like.innerHTML='<svg class="hb-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.4S4.6 15.9 4.6 10.8A4.3 4.3 0 0 1 12 8.1a4.3 4.3 0 0 1 7.4 2.7c0 5.1-7.4 9.6-7.4 9.6z"/></svg><span>لايك</span>';toggle.innerHTML='<svg class="hb-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12.2c0 3.6-3.6 6.5-8 6.5-1 0-2-.2-2.9-.5L4.5 20l1.1-3.2A6.6 6.6 0 0 1 4 12.2c0-3.6 3.6-6.5 8-6.5s8 2.9 8 6.5z"/></svg><span>التعليقات</span>';list.textContent='تعذر تحميل التفاعل. تأكد من تشغيل ملف SQL.';return}const liked=!!user&&(likes||[]).some(x=>x.user_id===user.id);const baseLikes=100+((function(k){var h=2166136261;for(var i=0;i<k.length;i++){h^=k.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0)%400;})(meta.key));like.innerHTML=(liked?'<svg class="hb-svg-ico" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.4S4.6 15.9 4.6 10.8A4.3 4.3 0 0 1 12 8.1a4.3 4.3 0 0 1 7.4 2.7c0 5.1-7.4 9.6-7.4 9.6z"/></svg>':'<svg class="hb-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.4S4.6 15.9 4.6 10.8A4.3 4.3 0 0 1 12 8.1a4.3 4.3 0 0 1 7.4 2.7c0 5.1-7.4 9.6-7.4 9.6z"/></svg>')+'<span>لايك '+(baseLikes+(likes||[]).length)+'</span>';like.classList.toggle('is-liked',liked);toggle.innerHTML='<svg class="hb-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12.2c0 3.6-3.6 6.5-8 6.5-1 0-2-.2-2.9-.5L4.5 20l1.1-3.2A6.6 6.6 0 0 1 4 12.2c0-3.6 3.6-6.5 8-6.5s8 2.9 8 6.5z"/></svg><span>التعليقات ('+(comments||[]).length+')</span>';list.replaceChildren();if(!comments?.length){const empty=document.createElement('div');empty.className='hb-social-empty';empty.textContent='لسه مفيش تعليقات. ابدأ أول تعليق!';list.append(empty)}
    const ids=[...new Set((comments||[]).map(c=>c.user_id))];let profiles={};if(ids.length){const {data:users}=await db.from('hb_profiles').select('id,display_name,avatar_url,avatar_frame').in('id',ids);(users||[]).forEach(p=>profiles[p.id]=p)}
    if(user&&ids.includes(user.id)){const mine=profile();profiles[user.id]={id:user.id,display_name:mine.name,avatar_url:mine.avatar};}
    const kids={};(comments||[]).forEach(c=>{if(c.parent_id)(kids[c.parent_id]=kids[c.parent_id]||[]).push(c)});(comments||[]).filter(c=>!c.parent_id).forEach(c=>{const p=profiles[c.user_id]||{};const box=document.createElement('div');box.className='hb-social-comment';box.dataset.hbUser=c.user_id;box.dataset.hbComment=c.id;const head=document.createElement('div');head.className='hb-social-comment-head';const img=document.createElement('img');img.src=p.avatar_url||avatarFallback;img.alt='';if(p.avatar_frame)img.className='hb-frame hb-frame-'+p.avatar_frame;const name=document.createElement('small');name.textContent=p.display_name||'لاعب';if(p.is_verified){name.classList.add('hb-name-verified');name.setAttribute('role','button');name.tabIndex=0;name.title='افتح الحساب';name.onclick=function(ev){ev.stopPropagation();if(window.hbOpenProfileView)window.hbOpenProfileView(c.user_id)};}head.append(img,name);if(user&&user.id===c.user_id){const del=document.createElement('button');del.type='button';del.textContent='حذف';del.onclick=async()=>{const {error}=await db.from('hb_social_comments').delete().eq('id',c.id).eq('user_id',user.id);if(error)alert('تعذر حذف التعليق');else load()};head.append(del)}const body=document.createElement('div');body.textContent=c.body;box.append(head,body);(kids[c.id]||[]).forEach(r=>{const rp=profiles[r.user_id]||{};const rb=document.createElement('div');rb.className='hb-social-comment hb-social-reply';rb.dataset.hbUser=r.user_id;rb.dataset.hbComment=r.id;const rh=document.createElement('div');rh.className='hb-social-comment-head';const ri=document.createElement('img');ri.src=rp.avatar_url||avatarFallback;ri.alt='';if(rp.avatar_frame)ri.className='hb-frame hb-frame-'+rp.avatar_frame;const rn=document.createElement('small');rn.className='hb-reply-name';rn.textContent=(rp.display_name||'حمبوظة')+' · رد الموقع';rh.append(ri,rn);const rbody=document.createElement('div');const waT=waTarget(r.body);if(waT){const clean=String(r.body).replace(waT.raw,'').replace(/[\s:：\-–—,،.]+$/,'').replace(/\s{2,}/g,' ').trim();rbody.textContent=clean||'رد الموقع';}else{rbody.textContent=r.body;}rb.append(rh,rbody);if(waT)rb.append(waButton(waT.num));box.append(rb)});list.append(box)});
@@ -2076,7 +2076,11 @@ function authErrorMessage(e){
  function codepointName(g){
    return Array.from(g).map(ch=>ch.codePointAt(0).toString(16)).join('-');
  }
+ const failed=new Set();
+ const skipInside='button,a,.hb-rate,.hb-stars,.hb-fav,.hb-social-like,.hb-social-comments-toggle,.hb9-btn,[role="button"]';
  function makeEmoji(g){
+   const name0=codepointName(g);
+   if(failed.has(name0))return null;
    const img=document.createElement('img');
    img.className='hb-ios-emoji';
    img.alt=g;
@@ -2087,6 +2091,7 @@ function authErrorMessage(e){
    img.decoding='async';
    img.src=BASE+codepointName(g)+'.png';
    img.onerror=function(){
+     failed.add(name0);
      const t=document.createTextNode(g);
      if(img.parentNode)img.replaceWith(t);
    };
@@ -2096,13 +2101,17 @@ function authErrorMessage(e){
    if(!node||!node.parentNode||!node.nodeValue||!emojiLike.test(node.nodeValue))return;
    const parent=node.parentElement;
    if(!parent||skipTags.has(parent.tagName)||parent.isContentEditable||parent.closest('.hb-ios-emoji'))return;
+   if(parent.closest(skipInside))return;
    if(typeof Intl!=='undefined'&&Intl.Segmenter){
      const seg=new Intl.Segmenter(undefined,{granularity:'grapheme'});
      const pieces=Array.from(seg.segment(node.nodeValue),x=>x.segment);
      if(!pieces.some(x=>emojiLike.test(x)))return;
      const frag=document.createDocumentFragment();
      for(const part of pieces){
-       if(emojiLike.test(part))frag.appendChild(makeEmoji(part));
+       if(emojiLike.test(part)){
+         const node=makeEmoji(part);
+         frag.appendChild(node||document.createTextNode(part));
+       }
        else frag.appendChild(document.createTextNode(part));
      }
      node.replaceWith(frag);
@@ -2115,7 +2124,8 @@ function authErrorMessage(e){
      const frag=document.createDocumentFragment();let last=0,m;
      while((m=re.exec(text))){
        if(m.index>last)frag.appendChild(document.createTextNode(text.slice(last,m.index)));
-       frag.appendChild(makeEmoji(m[0]));last=re.lastIndex;
+       const node=makeEmoji(m[0]);
+       frag.appendChild(node||document.createTextNode(m[0]));last=re.lastIndex;
      }
      if(last<text.length)frag.appendChild(document.createTextNode(text.slice(last)));
      node.replaceWith(frag);
@@ -2134,11 +2144,19 @@ function authErrorMessage(e){
  function start(){
    if(!document.body)return;
    scan(document.body);
+   let queued=false, pending=[];
    observer=new MutationObserver(records=>{
      for(const rec of records){
-       if(rec.type==='characterData')scan(rec.target);
-       rec.addedNodes&&rec.addedNodes.forEach(node=>scan(node));
+       if(rec.type==='characterData')pending.push(rec.target);
+       if(rec.addedNodes)pending.push(...rec.addedNodes);
      }
+     if(queued)return;
+     queued=true;
+     requestAnimationFrame(function(){
+       queued=false;
+       const batch=pending;pending=[];
+       batch.forEach(node=>scan(node));
+     });
    });
    observer.observe(document.body,{subtree:true,childList:true,characterData:true});
  }
@@ -3431,11 +3449,11 @@ function buildBar(card,g){
   if(bar)return bar;
   bar=el('div','hb-rate'); bar.dataset.game=g.id;
   var stars=el('div','hb-stars');
-  for(var i=1;i<=5;i++){ var b=el('button','hb-star'); b.type='button'; b.setAttribute('data-v',i); b.setAttribute('aria-label','تقييم '+i+' من 5'); b.innerHTML='&#9733;'; stars.appendChild(b); }
+  for(var i=1;i<=5;i++){ var b=el('button','hb-star'); b.type='button'; b.setAttribute('data-v',i); b.setAttribute('aria-label','تقييم '+i+' من 5'); b.innerHTML='<svg class="hb-svg-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.7l5.8-.8z"/></svg>'; stars.appendChild(b); }
   bar.appendChild(stars);
   bar.appendChild(el('span','hb-rate-avg',''));
   bar.appendChild(el('span','hb-rate-count',''));
-  var fav=el('button','hb-fav'); fav.type='button'; fav.setAttribute('aria-label','إضافة للمفضلة'); fav.innerHTML='<span class="hb-fav-ico">&#9825;</span><span class="hb-fav-txt">أضف للمفضلة</span>';
+  var fav=el('button','hb-fav'); fav.type='button'; fav.setAttribute('aria-label','إضافة للمفضلة'); fav.innerHTML='<span class="hb-fav-ico"><svg class="hb-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.4S4.6 15.9 4.6 10.8A4.3 4.3 0 0 1 12 8.1a4.3 4.3 0 0 1 7.4 2.7c0 5.1-7.4 9.6-7.4 9.6z"/></svg></span><span class="hb-fav-txt">أضف للمفضلة</span>';
   bar.appendChild(fav);
   card.appendChild(bar);
   return bar;
@@ -3453,7 +3471,7 @@ function paintCard(id){
   qa('.hb-star',bar).forEach(function(b){ b.classList.toggle('on', Number(b.getAttribute('data-v'))<=fill); b.classList.toggle('mine', Number(b.getAttribute('data-v'))<=mine); });
   var fav=q('.hb-fav',bar);
   var isFav=!!state.favs[id];
-  fav.classList.toggle('on',isFav); fav.innerHTML='<span class="hb-fav-ico">'+(isFav?'&#9829;':'&#9825;')+'</span><span class="hb-fav-txt">'+(isFav?'في المفضلة':'أضف للمفضلة')+'</span>';
+  fav.classList.toggle('on',isFav); fav.innerHTML='<span class="hb-fav-ico">'+(isFav?'<svg class="hb-svg-ico" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.4S4.6 15.9 4.6 10.8A4.3 4.3 0 0 1 12 8.1a4.3 4.3 0 0 1 7.4 2.7c0 5.1-7.4 9.6-7.4 9.6z"/></svg>':'<svg class="hb-svg-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.4S4.6 15.9 4.6 10.8A4.3 4.3 0 0 1 12 8.1a4.3 4.3 0 0 1 7.4 2.7c0 5.1-7.4 9.6-7.4 9.6z"/></svg>')+'</span><span class="hb-fav-txt">'+(isFav?'في المفضلة':'أضف للمفضلة')+'</span>';
   fav.setAttribute('aria-pressed',isFav?'true':'false');
   fav.setAttribute('aria-label',isFav?'إزالة من المفضلة':'إضافة للمفضلة');
 }
@@ -5695,6 +5713,12 @@ footer{background:#01060f!important;border-top:1px solid rgba(70,130,255,.18)!im
 .hb-fav-rm{flex:0 0 auto;background:rgba(255,90,110,.1);border:1px solid rgba(255,90,110,.3);color:#ff9ba7;border-radius:11px;padding:9px 12px;font-size:.76rem;font-weight:800;cursor:pointer}
 .hb-fav-empty{margin:0;padding:12px 14px;border:1px dashed rgba(70,130,255,.28);border-radius:14px;color:#9db0d4;font-size:.82rem}
 @media(max-width:520px){.hb-fav-sec{padding:0 10px}.hb-fav-img{width:44px;height:44px}.hb-fav-dl{padding:7px 9px;font-size:.72rem}.hb-fav-rm{padding:8px 9px;font-size:.72rem}}
+/* ---------- one icon size for the small inline SVGs ---------- */
+.hb-svg-ico{width:1.05em;height:1.05em;flex:0 0 auto;display:inline-block;vertical-align:-.15em;pointer-events:none}
+.hb-star .hb-svg-ico{width:1em;height:1em}
+.hb-fav .hb-fav-ico{display:inline-flex;align-items:center}
+.hb-social-like,.hb-social-comments-toggle{gap:7px!important}
+.hb-social-like span,.hb-social-comments-toggle span{line-height:1;white-space:nowrap}
 /* other panels */
 .tools-panel,.request-panel{background:linear-gradient(145deg,rgba(10,20,44,.96),rgba(6,12,28,.96))!important;border-color:rgba(70,130,255,.2)!important;box-shadow:0 16px 40px rgba(0,0,0,.35)!important}
 .search-box,.request-fields input,.request-fields textarea,.request-fields select{background:#050f26!important;border-color:rgba(70,130,255,.24)!important;color:#eaf1ff!important}
