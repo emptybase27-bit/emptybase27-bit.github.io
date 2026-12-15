@@ -4028,6 +4028,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  var put = function (a) {
  if (!a) return;
  var gid = a.getAttribute('data-hb-gid') || '';
+ if (!gid) {
+ var card = a.closest ? a.closest('.game-card') : null;
+ gid = (card && card.dataset && card.dataset.gameId) || '';
+ }
  if (!gid || !Object.prototype.hasOwnProperty.call(REL, gid)) return;
  var txt = fmtSize(REL[gid].size);
  if (!txt) return;
