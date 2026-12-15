@@ -3565,6 +3565,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  if (decoBusy) return;
  decoBusy = true;
  try {
+ markRelSizes();
  var cards = document.querySelectorAll('#games .game-card');
  cards.forEach(function (card) {
  var g = gameByCard(card);
