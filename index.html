@@ -4014,8 +4014,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  if (old) old.remove();
  var box = document.createElement('div');
  box.className = 'hb9-rel-note';
- box.innerHTML = '<span>بيبدأ التحميل...</span><b>' + fmtSize((REL[gid] || {}).size) + '</b>';
- anchor.insertAdjacentElement('afterend', box);
+ box.innerHTML = '<span>بيبدأ التحميل...</span><b>' + (REL[gid] || {}).name + '</b>';
+ var after = anchor._hbSz || anchor;
+ after.insertAdjacentElement('afterend', box);
  setTimeout(function () { if (box.parentNode) box.remove(); }, 4000);
  }
  function hbReleaseDownload(anchor, gid) {
