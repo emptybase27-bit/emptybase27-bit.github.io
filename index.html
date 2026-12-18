@@ -4638,13 +4638,28 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  }
 
  /* ---------- boot ---------- */
- function renderAll() { renderContest(); renderLeaders(); }
+ var retries = 0;
+ function paintBoth() { try { renderContest(); } catch (e) {} try { renderLeaders(); } catch (e) {} }
+ function emptyBodies() {
+  var a = document.querySelector('#hb10-contest .hb10-body');
+  var b = document.querySelector('#hb10-leaders .hb10-body');
+  return (a && !a.innerHTML) || (b && !b.innerHTML);
+ }
  function loadAll() {
   mount();
   return loadGames()
-   .then(function () { return Promise.all([loadWeek(), loadVote(), loadLeaders()]); })
-   .then(renderAll)
-   .catch(function (e) { if (window.console) console.warn('hb10', e && e.message ? e.message : e); });
+   .then(function () {
+    return Promise.all([
+     loadWeek().then(paintBoth, paintBoth),
+     loadVote().then(paintBoth, paintBoth),
+     loadLeaders().then(paintBoth, paintBoth)
+    ]);
+   })
+   .catch(function (e) { if (window.console) console.warn('hb10', e && e.message ? e.message : e); })
+   .then(function () {
+    paintBoth();
+    if (emptyBodies() && retries < 3) { retries++; setTimeout(loadAll, 2000); }
+   });
  }
  function boot() {
   if (ready || !window.hbSupabase) return;
