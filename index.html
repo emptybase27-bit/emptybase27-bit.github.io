@@ -4254,4 +4254,419 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  var grid = document.querySelector('#games .games-grid');
  if (grid) new MutationObserver(function(){ clearTimeout(window.__hbSkinT); window.__hbSkinT = setTimeout(decorate, 150); }).observe(grid, { childList: true, subtree: true });
 })();
-</script></body></html>
+</script><style id="hb10-style">
+/* ===== Hambooza 10 styles (2026-12-18) ===== */
+.hb10-sec{max-width:1220px;margin:20px auto 0;padding:0 4%;box-sizing:border-box}
+.hb10-head{display:flex;align-items:center;gap:9px;margin-bottom:10px;flex-wrap:wrap}
+.hb10-head h2{margin:0;font-size:1.12rem;font-weight:900;color:#efffe6;display:flex;align-items:center;gap:7px}
+.hb10-ico{display:inline-flex;color:#ffd166}
+.hb10-timer{margin-inline-start:auto;font:800 .72rem Tahoma,sans-serif;color:#9ff0b4;background:rgba(47,224,107,.12);border:1px solid rgba(47,224,107,.3);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.hb10-more{margin-inline-start:auto;background:rgba(47,123,255,.14);border:1px solid rgba(70,130,255,.4);color:#cfe0ff;border-radius:10px;padding:7px 12px;font:800 .72rem Tahoma,sans-serif;cursor:pointer}
+.hb10-body{background:linear-gradient(150deg,rgba(11,21,46,.97),rgba(6,13,30,.97));border:1px solid rgba(70,130,255,.2);border-radius:18px;padding:14px 13px;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.hb10-note{color:#9db0d4;font:700 .8rem Tahoma,sans-serif;line-height:1.8;padding:6px 2px}
+.hb10-winner{background:linear-gradient(120deg,rgba(255,209,102,.14),rgba(255,209,102,.03));border:1px solid rgba(255,209,102,.36);border-radius:14px;padding:10px 11px;margin-bottom:13px}
+.hb10-winner-badge{display:inline-flex;align-items:center;gap:5px;font:900 .72rem Tahoma,sans-serif;color:#ffd166;margin-bottom:8px}
+.hb10-winner-row{display:flex;align-items:center;gap:10px}
+.hb10-cover{width:46px;height:46px;border-radius:11px;object-fit:cover;flex:0 0 auto;background:#0a1226}
+.hb10-winner-meta{flex:1 1 auto;min-width:0}
+.hb10-winner-meta b{display:block;font:900 .92rem Tahoma,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb10-winner-meta small{display:block;font:700 .72rem Tahoma,sans-serif;color:#ffd166;margin-top:2px}
+.hb10-btn{flex:0 0 auto;border:1px solid rgba(70,130,255,.32);background:rgba(10,20,44,.9);color:#cfe0ff;border-radius:11px;padding:9px 14px;font:900 .78rem Tahoma,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.hb10-btn-go{background:linear-gradient(120deg,#2fe06b,#00a844);border-color:transparent;color:#04180c;text-decoration:none}
+.hb10-btn.on{background:rgba(47,224,107,.16);border-color:rgba(47,224,107,.5);color:#9ff0b4;cursor:default}
+.hb10-btn[disabled]{opacity:.85;cursor:default}
+.hb10-vote-title{font:900 .82rem Tahoma,sans-serif;color:#dbe9ff;margin:2px 0 9px}
+.hb10-votes{display:flex;flex-direction:column;gap:8px}
+.hb10-vote{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.035);border:1px solid rgba(70,130,255,.16);border-radius:13px;padding:8px 10px}
+.hb10-vote.mine{border-color:rgba(47,224,107,.45);background:rgba(47,224,107,.07)}
+.hb10-vote-meta{flex:1 1 auto;min-width:0}
+.hb10-vote-meta b{display:block;font:800 .84rem Tahoma,sans-serif;color:#f2f7ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb10-vote-meta small{display:block;font:700 .7rem Tahoma,sans-serif;color:#9db0d4;margin-top:2px}
+.hb10-prize{display:flex;align-items:center;gap:7px;margin-top:12px;padding-top:11px;border-top:1px dashed rgba(70,130,255,.22);color:#ffd166;font:800 .76rem Tahoma,sans-serif;line-height:1.7}
+.hb10-prize span{color:#e8f2ff;font-weight:700}
+.hb10-leads{display:flex;flex-direction:column;gap:8px}
+.hb10-lead{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.035);border:1px solid rgba(70,130,255,.16);border-radius:13px;padding:8px 10px}
+.hb10-lead.top{border-color:rgba(255,209,102,.32);background:rgba(255,209,102,.06)}
+.hb10-rank{flex:0 0 auto;width:26px;height:26px;display:grid;place-items:center;font:900 .82rem Tahoma,sans-serif;color:#cfe0ff;background:rgba(70,130,255,.16);border-radius:50%}
+.hb10-lead.top .hb10-rank{background:none;font-size:1.05rem}
+.hb10-av{width:38px;height:38px;border-radius:50%;object-fit:cover;flex:0 0 auto;background:#0a1226}
+.hb10-av.sm{width:32px;height:32px}
+.hb10-av.ph{display:grid;place-items:center;font:900 .9rem Tahoma,sans-serif;color:#9ff0b4;background:rgba(47,224,107,.14)}
+.hb10-lead-meta{flex:1 1 auto;min-width:0}
+.hb10-lead-meta b{display:block;font:800 .84rem Tahoma,sans-serif;color:#f2f7ff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb10-lead-meta small{display:block;font:700 .68rem Tahoma,sans-serif;color:#9db0d4;margin-top:2px}
+.hb10-vf{color:#4aa8ff;font-weight:900}
+.hb10-vip{color:#ffd166;display:inline-flex;vertical-align:-2px}
+.hb10-pts{flex:0 0 auto;text-align:center;font:900 1rem Tahoma,sans-serif;color:#9ff0b4;line-height:1}
+.hb10-pts small{display:block;font:700 .62rem Tahoma,sans-serif;color:#7f95b5;margin-top:2px}
+.hb10-all{width:100%;margin-top:10px;background:rgba(47,123,255,.12);border:1px solid rgba(70,130,255,.32);color:#cfe0ff;border-radius:12px;padding:10px;font:800 .78rem Tahoma,sans-serif;cursor:pointer}
+/* floating room button */
+/* overlays */
+.hb10-ov{position:fixed;inset:0;z-index:2147482950;display:none;align-items:flex-end;justify-content:center;background:rgba(2,8,5,.86);backdrop-filter:blur(3px)}
+.hb10-ov.show{display:flex}
+.hb10-modal{width:min(560px,100%);max-height:92dvh;display:flex;flex-direction:column;background:linear-gradient(180deg,#08142c,#050d1e);border:1px solid rgba(70,130,255,.26);border-radius:20px 20px 0 0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -18px 50px rgba(0,0,0,.6);overflow:hidden}
+@media(min-width:640px){.hb10-ov{align-items:center}.hb10-modal{border-radius:20px}}
+.hb10-m-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.hb10-m-head h3{margin:0;font-size:1rem;font-weight:900;color:#fff;display:flex;align-items:center;gap:7px}
+.hb10-x{margin-inline-start:auto;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#cfe0ff;width:32px;height:32px;border-radius:10px;font-size:1.15rem;line-height:1;cursor:pointer}
+.hb10-m-sub{margin:0 0 10px;color:#9db0d4;font:700 .74rem Tahoma,sans-serif;line-height:1.7}
+#hb10-toast{position:fixed;right:50%;transform:translateX(50%) translateY(14px);bottom:calc(84px + env(safe-area-inset-bottom));z-index:2147483600;background:rgba(12,26,18,.97);border:1px solid rgba(47,224,107,.45);color:#e8ffd9;padding:11px 16px;border-radius:14px;font:800 .8rem Tahoma,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.5);opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+#hb10-toast.show{opacity:1;transform:translateX(50%) translateY(0)}
+
+</style>
+<script id="hb10-script">
+/* ===== Hambooza 10: مسابقة الأسبوع + أقوى اللاعبين (2026-12-18) ===== */
+(function () {
+ 'use strict';
+ if (window.__hb10Loaded) return;
+ window.__hb10Loaded = 1;
+
+ var DB = null, ME = null, ready = false;
+ var S = {
+  games: [], week: { games: [], users: [] },
+  vote: { on: false, list: [], mine: '', winner: null },
+  leaders: null, busy: false
+ };
+
+ /* ---------- إعدادات سريعة ---------- */
+ var PRIZE = 'اللعبة الفايزة تتعلّق في أول الصفحة الرئيسية طول الأسبوع 🏆';
+ var PTS = { dl: 3, rate: 2, cm: 2, vote: 3 };
+
+ var I = {
+  trophy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v4a5 5 0 0 1-10 0z"/><path d="M7 6H4.6a2.4 2.4 0 0 0 2.4 2.4"/><path d="M17 6h2.4a2.4 2.4 0 0 1-2.4 2.4"/><path d="M12 13v3"/><path d="M8.6 20h6.8"/><path d="M9.6 16h4.8l.6 4H9z"/></svg>',
+  crown: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M2.6 8l4.8 3.4L12 4.6l4.6 6.8L21.4 8l-1.8 10H4.4z"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.7l4.4 4.4L19 6.9"/></svg>',
+  dl: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v9.5"/><path d="M8 10l4 4 4-4"/><path d="M5.5 19.5h13"/></svg>',
+  close: '&times;'
+ };
+
+ function $(s, r) { return (r || document).querySelector(s); }
+ function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+ function el(tag, cls, html) { var n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; }
+ function svg(ico, size) { return ico.replace('<svg', '<svg width="' + (size || 18) + '" height="' + (size || 18) + '"'); }
+
+ function toast(msg) {
+  var t = document.getElementById('hb10-toast');
+  if (!t) { t = el('div'); t.id = 'hb10-toast'; document.body.appendChild(t); }
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove('show'); }, 3400);
+ }
+
+ /* ---------- overlay ---------- */
+ function overlay(id) {
+  var ov = document.getElementById(id);
+  if (ov) return ov;
+  ov = el('div', 'hb10-ov'); ov.id = id;
+  ov.innerHTML = '<div class="hb10-modal" role="dialog" aria-modal="true"></div>';
+  ov.addEventListener('click', function (e) { if (e.target === ov) closeOv(id); });
+  document.body.appendChild(ov);
+  return ov;
+ }
+ function openOv(id) { overlay(id).classList.add('show'); document.documentElement.style.overflow = 'hidden'; }
+ function closeOv(id) { var o = document.getElementById(id); if (o) o.classList.remove('show'); document.documentElement.style.overflow = ''; }
+ function modalBody(id) { return overlay(id).querySelector('.hb10-modal'); }
+ document.addEventListener('click', function (e) {
+  var c = e.target.closest && e.target.closest('[data-hb10-close]');
+  if (c) { var o = c.closest('.hb10-ov'); if (o) closeOv(o.id); }
+ });
+
+ /* ---------- الأسبوع ---------- */
+ function weekStart() {
+  var d = new Date();
+  var back = (d.getDay() + 6) % 7;
+  return new Date(d.getFullYear(), d.getMonth(), d.getDate() - back, 0, 0, 0, 0);
+ }
+ function weekEnd() { var s = weekStart(); return new Date(s.getFullYear(), s.getMonth(), s.getDate() + 7); }
+ function weekLeft() {
+  var ms = weekEnd() - Date.now();
+  if (ms <= 0) return '';
+  var m = Math.floor(ms / 60000), h = Math.floor(m / 60), d = Math.floor(h / 24);
+  if (d > 0) return 'باقي ' + d + ' يوم و' + (h % 24) + ' ساعة';
+  if (h > 0) return 'باقي ' + h + ' ساعة و' + (m % 60) + ' دقيقة';
+  return 'باقي ' + Math.max(1, m) + ' دقيقة';
+ }
+ function ago(iso) {
+  var t = Date.parse(iso || '');
+  if (!t) return '';
+  var s = Math.floor((Date.now() - t) / 1000);
+  if (s < 45) return 'الآن';
+  if (s < 3600) return 'قبل ' + Math.floor(s / 60) + ' دقيقة';
+  if (s < 86400) return 'قبل ' + Math.floor(s / 3600) + ' ساعة';
+  return 'قبل ' + Math.floor(s / 86400) + ' يوم';
+ }
+ function openAccount() { var b = document.getElementById('hb-account-trigger'); if (b) { b.click(); return true; } return false; }
+ function gameById(id) { for (var i = 0; i < S.games.length; i++) if (String(S.games[i].id) === String(id)) return S.games[i]; return null; }
+ function gameByName(n) { for (var i = 0; i < S.games.length; i++) if (S.games[i].name === n) return S.games[i]; return null; }
+ function coverOf(g) {
+  if (!g) return '';
+  if (g.image_url) return g.image_url;
+  var cards = document.querySelectorAll('#games .game-card');
+  for (var i = 0; i < cards.length; i++) {
+   var t = cards[i].querySelector('.game-title');
+   if (t && t.textContent.trim() === g.name) {
+    var im = cards[i].querySelector('.game-img');
+    if (im) return im.getAttribute('src') || '';
+   }
+  }
+  return '';
+ }
+ function linkOf(g) {
+  if (!g) return '';
+  var cards = document.querySelectorAll('#games .game-card');
+  for (var i = 0; i < cards.length; i++) {
+   var t = cards[i].querySelector('.game-title');
+   if (t && t.textContent.trim() === g.name) {
+    var a = cards[i].querySelector('.download-btns a');
+    if (a && a.getAttribute('href')) return a.getAttribute('href');
+   }
+  }
+  return g.link || '';
+ }
+
+ /* ---------- sections ---------- */
+ function section(id, title, extra) {
+  var s = document.getElementById(id);
+  if (s) return s;
+  s = el('section', 'container hb10-sec'); s.id = id;
+  s.innerHTML = '<div class="hb10-head"><h2>' + title + '</h2>' + (extra || '') + '</div><div class="hb10-body"></div>';
+  return s;
+ }
+ function mount() {
+  var games = document.getElementById('games');
+  if (!games) return;
+  if (!document.getElementById('hb10-contest')) {
+   var c = section('hb10-contest', 'مسابقة الأسبوع', '<span class="hb10-timer" id="hb10-timer">' + weekLeft() + '</span>');
+   c.querySelector('.hb10-head h2').insertAdjacentHTML('afterbegin', '<span class="hb10-ico">' + svg(I.trophy, 17) + '</span> ');
+   games.parentNode.insertBefore(c, games);
+  }
+  if (!document.getElementById('hb10-leaders')) {
+   var l = section('hb10-leaders', 'أقوى اللاعبين', '<button type="button" class="hb10-more" id="hb10-leaders-all">الترتيب كامل</button>');
+   games.parentNode.insertBefore(l, games);
+  }
+ }
+
+ /* ---------- load ---------- */
+ function loadGames() {
+  return DB.from('site_games').select('id,name,image_url,link').then(function (r) {
+   S.games = (r && r.data) || [];
+  }).catch(function () { S.games = []; });
+ }
+ function loadWeek() {
+  var since = weekStart().toISOString();
+  function safe(p) { return p.then(function (r) { return (r && r.data) || []; }).catch(function () { return []; }); }
+  return Promise.all([
+   safe(DB.from('hb_downloads').select('user_id,game_id,game_name,created_at').gte('created_at', since).limit(3000)),
+   safe(DB.from('game_ratings').select('user_id,game_id,created_at').gte('created_at', since).limit(3000)),
+   safe(DB.from('hb_social_comments').select('user_id,created_at').gte('created_at', since).limit(3000)),
+   safe(DB.from('hb_profiles').select('id,display_name,avatar_url,is_vip,is_verified'))
+  ]).then(function (r) {
+   var dl = r[0] || [], rt = r[1] || [], cm = r[2] || [], profs = r[3] || [];
+   var byGame = {}, byUser = {}, pMap = {};
+   profs.forEach(function (p) { pMap[p.id] = p; });
+   function gameRow(id, name) {
+    var k = String(id || name || '');
+    if (!byGame[k]) byGame[k] = { id: id || '', name: name || 'لعبة', dl: 0, rt: 0, cm: 0, pts: 0 };
+    return byGame[k];
+   }
+   function userRow(uid) {
+    if (!byUser[uid]) byUser[uid] = { user_id: uid, dl: 0, rt: 0, cm: 0, pts: 0 };
+    return byUser[uid];
+   }
+   dl.forEach(function (x) {
+    var g = gameRow(x.game_id, x.game_name); g.dl++; g.pts += PTS.dl;
+    if (x.user_id) { var u = userRow(x.user_id); u.dl++; u.pts += PTS.dl; }
+   });
+   rt.forEach(function (x) {
+    var g = gameRow(x.game_id); g.rt++; g.pts += PTS.rate;
+    if (x.user_id) { var u = userRow(x.user_id); u.rt++; u.pts += PTS.rate; }
+   });
+   cm.forEach(function (x) {
+    if (x.user_id) { var u = userRow(x.user_id); u.cm++; u.pts += PTS.cm; }
+   });
+   var games = Object.keys(byGame).map(function (k) { return byGame[k]; })
+    .filter(function (g) { return g.pts > 0; })
+    .sort(function (a, b) { return b.pts - a.pts || b.dl - a.dl; });
+   var users = Object.keys(byUser).map(function (k) {
+    var u = byUser[k], p = pMap[u.user_id] || {};
+    u.display_name = p.display_name || 'لاعب';
+    u.avatar_url = p.avatar_url || '';
+    u.is_vip = !!p.is_vip;
+    u.is_verified = !!p.is_verified;
+    return u;
+   }).filter(function (u) { return u.pts > 0; })
+    .sort(function (a, b) { return b.pts - a.pts || b.cm - a.cm; });
+   S.week = { games: games, users: users };
+  });
+ }
+ function loadVote() {
+  return DB.rpc('hb_week_contest').then(function (r) {
+   if (r && r.error) throw r.error;
+   var d = (r && r.data) || {};
+   S.vote = {
+    on: true,
+    list: Array.isArray(d.votes) ? d.votes : [],
+    mine: d.my_vote || '',
+    winner: d.winner || null,
+    week_end: d.week_end || null
+   };
+  }).catch(function () { S.vote = { on: false, list: [], mine: '', winner: null }; });
+ }
+ function loadLeaders() {
+  return DB.rpc('hb_week_leaders', { p_limit: 50 }).then(function (r) {
+   if (r && r.error) throw r.error;
+   var rows = (r && r.data) || [];
+   S.leaders = rows.length ? rows : null;
+  }).catch(function () { S.leaders = null; });
+ }
+
+ /* ---------- render: contest ---------- */
+ function renderContest() {
+  var sec = document.getElementById('hb10-contest');
+  if (!sec) return;
+  var body = sec.querySelector('.hb10-body');
+  var html = '';
+
+  var feat = null;
+  if (S.vote.on && S.vote.winner) {
+   feat = { name: S.vote.winner.name, pts: null, votes: S.vote.winner.votes, id: S.vote.winner.game_id };
+  } else if (S.week.games.length) {
+   var g = S.week.games[0];
+   feat = { name: g.name, id: g.id, pts: g.pts, dl: g.dl, rt: g.rt, cm: g.cm };
+  }
+
+  if (feat) {
+   var ginfo = gameById(feat.id) || gameByName(feat.name);
+   var href = linkOf(ginfo);
+   var cover = coverOf(ginfo);
+   html += '<div class="hb10-winner">' +
+    '<div class="hb10-winner-badge">' + svg(I.crown, 15) + ' لعبة الأسبوع</div>' +
+    '<div class="hb10-winner-row">' +
+    (cover ? '<img class="hb10-cover" src="' + esc(cover) + '" alt="" loading="lazy">' : '') +
+    '<div class="hb10-winner-meta"><b>' + esc(feat.name) + '</b><small>' +
+    (feat.votes != null ? (feat.votes + ' صوت') : ((feat.dl || 0) + ' تحميل · ' + (feat.rt || 0) + ' تقييم')) +
+    '</small></div>' +
+    (href ? '<a class="hb10-btn hb10-btn-go" href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + svg(I.dl, 14) + ' تحميل</a>' : '') +
+    '</div></div>';
+  } else {
+   html += '<div class="hb10-note">لسه مفيش نشاط الأسبوع ده. حمّل لعبة، قيّمها، أو اكتب تعليق — واللعبة اللي عليها أعلى نشاط تبقى لعبة الأسبوع وتتعلّق فوق.</div>';
+  }
+
+  if (S.vote.on) {
+   html += '<div class="hb10-vote-title">صوّت للعبة اللي عايزها الأسبوع الجاي</div>';
+   html += '<div class="hb10-votes">' + (S.vote.list.length ? S.vote.list.map(function (v) {
+    var mine = S.vote.mine && S.vote.mine === v.game_id;
+    return '<div class="hb10-vote' + (mine ? ' mine' : '') + '">' +
+     '<div class="hb10-vote-meta"><b>' + esc(v.name) + '</b><small>' + (v.votes || 0) + ' صوت</small></div>' +
+     '<button type="button" class="hb10-btn' + (mine ? ' on' : '') + '" data-vote="' + esc(v.game_id) + '"' + (mine ? ' disabled' : '') + '>' +
+     (mine ? svg(I.check, 14) + ' صوتك' : 'صوّت') + '</button></div>';
+   }).join('') : '<div class="hb10-note">مفيش أصوات لسه — كن أول واحد يصوّت.</div>') + '</div>';
+  } else if (S.week.games.length > 1) {
+   html += '<div class="hb10-vote-title">أعلى 5 ألعاب الأسبوع ده</div><div class="hb10-votes">' +
+    S.week.games.slice(0, 5).map(function (g, i) {
+     return '<div class="hb10-vote"><span class="hb10-rank">' + (i + 1) + '</span>' +
+      '<div class="hb10-vote-meta"><b>' + esc(g.name) + '</b><small>' + g.dl + ' تحميل · ' + g.rt + ' تقييم · ' + g.pts + ' نقطة</small></div></div>';
+    }).join('') + '</div>';
+  }
+
+  html += '<div class="hb10-prize">' + svg(I.trophy, 15) + ' <span>' + esc(PRIZE) + '</span></div>';
+  body.innerHTML = html;
+  var tm = document.getElementById('hb10-timer');
+  if (tm) tm.textContent = weekLeft();
+  body.querySelectorAll('[data-vote]').forEach(function (b) {
+   b.onclick = function () { vote(b.getAttribute('data-vote'), b); };
+  });
+ }
+ function vote(gameId, btn) {
+  if (!ME) { if (!openAccount()) toast('سجّل حسابك الأول عشان تصوّت.'); return; }
+  if (S.busy) return;
+  S.busy = true; btn.disabled = true;
+  DB.rpc('hb_week_vote', { p_game_id: gameId }).then(function (r) {
+   if (r && r.error) throw r.error;
+   var d = (r && r.data) || {};
+   if (d && d.ok === false) throw new Error(d.error || 'vote');
+   toast('تم التصويت ✓');
+   return loadVote().then(renderContest);
+  }).catch(function () {
+   toast('مش قادر أسجّل صوتك دلوقتي. جرّب تاني.');
+   btn.disabled = false;
+  }).then(function () { S.busy = false; });
+ }
+
+ /* ---------- render: leaders ---------- */
+ function medal(i) { return i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : String(i + 1); }
+ function leaderRow(r, i) {
+  var av = r.avatar_url ? '<img class="hb10-av" src="' + esc(r.avatar_url) + '" alt="" loading="lazy">'
+   : '<span class="hb10-av ph">' + esc((r.display_name || 'ل').slice(0, 1)) + '</span>';
+  return '<div class="hb10-lead' + (i < 3 ? ' top' : '') + '">' +
+   '<span class="hb10-rank">' + medal(i) + '</span>' + av +
+   '<div class="hb10-lead-meta"><b>' + esc(r.display_name || 'لاعب') +
+   (r.is_verified ? ' <span class="hb10-vf" title="موثّق">✓</span>' : '') +
+   (r.is_vip ? ' <span class="hb10-vip" title="VIP">' + svg(I.crown, 11) + '</span>' : '') +
+   '</b><small>' + (r.dl || 0) + ' تحميل · ' + (r.rt || 0) + ' تقييم · ' + (r.cm || 0) + ' تعليق</small></div>' +
+   '<span class="hb10-pts">' + (r.pts || 0) + '<small>نقطة</small></span></div>';
+ }
+ function leaderRows() {
+  if (S.leaders && S.leaders.length) {
+   return S.leaders.map(function (r) {
+    return { display_name: r.display_name, avatar_url: r.avatar_url, is_vip: r.is_vip, is_verified: r.is_verified, pts: r.points, dl: r.downloads, rt: r.ratings, cm: r.comments };
+   });
+  }
+  return S.week.users || [];
+ }
+ function renderLeaders() {
+  var sec = document.getElementById('hb10-leaders');
+  if (!sec) return;
+  var body = sec.querySelector('.hb10-body');
+  var rows = leaderRows();
+  if (!rows.length) {
+   body.innerHTML = '<div class="hb10-note">الترتيب لسه فاضي الأسبوع ده. حمّل لعبة، قيّمها، أو اكتب تعليق واسمك يظهر هنا.</div>';
+   return;
+  }
+  body.innerHTML = '<div class="hb10-leads">' + rows.slice(0, 3).map(leaderRow).join('') + '</div>' +
+   (rows.length > 3 ? '<button type="button" class="hb10-all" id="hb10-all-btn">شوف الـ' + rows.length + ' كلهم</button>' : '');
+  var a = document.getElementById('hb10-all-btn');
+  if (a) a.onclick = openBoard;
+ }
+ function openBoard() {
+  var rows = leaderRows();
+  var b = modalBody('hb10-board');
+  b.innerHTML = '<div class="hb10-m-head"><h3>' + svg(I.trophy, 17) + ' أقوى اللاعبين — الأسبوع ده</h3>' +
+   '<button class="hb10-x" type="button" data-hb10-close="1">' + I.close + '</button></div>' +
+   '<p class="hb10-m-sub">النقاط بتتحسب من نشاطك في الأسبوع: تحميل ' + PTS.dl + ' · تقييم ' + PTS.rate + ' · تعليق ' + PTS.cm + (S.vote.on ? ' · تصويت ' + PTS.vote : '') + '. وبيتصفّر كل يوم اتنين.</p>' +
+   '<div class="hb10-leads full">' + (rows.length ? rows.map(leaderRow).join('') : '<div class="hb10-note">لسه مفيش نشاط الأسبوع ده.</div>') + '</div>';
+  openOv('hb10-board');
+ }
+
+ /* ---------- boot ---------- */
+ function renderAll() { renderContest(); renderLeaders(); }
+ function loadAll() {
+  mount();
+  return loadGames()
+   .then(function () { return Promise.all([loadWeek(), loadVote(), loadLeaders()]); })
+   .then(renderAll)
+   .catch(function (e) { if (window.console) console.warn('hb10', e && e.message ? e.message : e); });
+ }
+ function boot() {
+  if (ready || !window.hbSupabase) return;
+  ready = true;
+  DB = window.hbSupabase;
+  DB.auth.getSession().then(function (s) {
+   ME = (s && s.data && s.data.session) ? s.data.session.user : null;
+  }).catch(function () { ME = null; }).then(loadAll);
+  DB.auth.onAuthStateChange(function (_e, s) { ME = s ? s.user : null; });
+  setInterval(function () { var tm = document.getElementById('hb10-timer'); if (tm) tm.textContent = weekLeft(); }, 30000);
+ }
+ if (window.hbSupabase) boot();
+ window.addEventListener('hb-supabase-ready', boot);
+ if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 500); });
+ else setTimeout(boot, 500);
+
+ window.hb10 = {
+  refresh: function () { loadAll(); },
+  board: openBoard,
+  data: function () { return { week: S.week, vote: S.vote, leaders: S.leaders }; }
+ };
+})();
+
+</script>
+</body></html>
