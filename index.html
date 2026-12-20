@@ -5852,6 +5852,27 @@ html.hb13js .game-img[data-hb14-in]{opacity:1 !important;background-image:none !
   } catch (e) {}
  }
 
+ /* الهيرو بيكتب النص حرف حرف، فبنعزله في الإنجليزي ونحط ترجمة كاملة مكانه */
+ function tagline() {
+  var p = document.querySelector('.hb-hero-inner p');
+  if (!p) return;
+  var en = 'Your world of games starts here!';
+  if (lang === 'en') {
+   if (p.querySelector('#hb-en-tag')) return;
+   var tn = null;
+   for (var i = 0; i < p.childNodes.length; i++) { if (p.childNodes[i].nodeType === 3) { tn = p.childNodes[i]; break; } }
+   if (tn) { p.hbOrigNode = tn; p.removeChild(tn); }
+   var sp = document.createElement('span');
+   sp.id = 'hb-en-tag';
+   sp.textContent = en + ' ';
+   p.insertBefore(sp, p.firstChild);
+  } else if (p.hbOrigNode && p.querySelector('#hb-en-tag')) {
+   var s2 = p.querySelector('#hb-en-tag');
+   if (s2) p.removeChild(s2);
+   p.insertBefore(p.hbOrigNode, p.firstChild);
+  }
+ }
+
  function setLang(code) {
   code = (code || 'ar').slice(0, 5);
   lang = (code === 'ar') ? 'ar' : code;
@@ -5867,6 +5888,8 @@ html.hb13js .game-img[data-hb14-in]{opacity:1 !important;background-image:none !
   else if (lang === 'ar' && STORE.has(document.documentElement)) document.title = STORE.get(document.documentElement);
   applying = false;
   try { localStorage.setItem('hb_lang', lang); } catch (e) {}
+  try { tagline(); } catch (e) {}
+  setTimeout(function () { try { tagline(); } catch (e) {} }, 600);
   document.dispatchEvent(new CustomEvent('hb:lang', { detail: lang }));
   return lang;
  }
