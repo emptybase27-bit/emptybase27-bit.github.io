@@ -5609,6 +5609,18 @@ html.hb13js .game-img[data-hb14-in]{opacity:1 !important;background-image:none !
  if (window.__hb15) return;
 
  var DICT = {
+  'أحدث الألعاب': 'Latest games',
+  'الترتيب بيتحسب لوحده من عدد مرات التحميل الحقيقية على الموقع.': 'The ranking is calculated automatically from real downloads on the site.',
+  'خد VIP مجانا 👑': 'Get VIP free 👑',
+  'الخلفيات والإطارات لأعضاء VIP. تقدر تاخد VIP 24 ساعة مجاناً: اعمل لايك على كل الألعاب والمنشورات.': 'Wallpapers and frames for VIP members. You can get 24 hours of VIP free: like every game and post.',
+  'الخلفيات وال... ': 'Wallpapers',
+  'جارٍ التحميل...': 'Loading...',
+  'الطلبات اللي جاية': 'Upcoming requests',
+  'تفاصيل': 'Details',
+  'الخلفيات': 'Wallpapers',
+  'الألعاب القادمة': 'Upcoming games',
+  'أخبار الموقع': 'Site news',
+  'الرئيسية ': 'Home ',
   '🌐 اللغة': '🌐 Language',
   'شارك': 'Share',
   'ألعابي المفضلة': 'My favourites',
@@ -5738,7 +5750,15 @@ html.hb13js .game-img[data-hb14-in]{opacity:1 !important;background-image:none !
  var applying = false;
 
  function norm(s) { return s.replace(/\s+/g, ' ').trim(); }
- function tr(s) { var k = norm(s); return DICT[k] || null; }
+ function tr(s) {
+  var k = norm(s);
+  if (DICT[k]) return DICT[k];
+  var m = /^باقي\s+(\d+)\s*ساعة\s*و\s*(\d+)\s*دقيقة$/.exec(k);
+  if (m) return m[1] + 'h ' + m[2] + 'm left';
+  var m2 = /^باقي\s+(\d+)\s*دقيقة$/.exec(k);
+  if (m2) return m2[1] + 'm left';
+  return null;
+ }
 
  function walk(root, fn) {
   if (!root) return;
