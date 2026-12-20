@@ -5143,9 +5143,22 @@ body{top:0!important}
     throw new Error('gemini-empty');
    });
  }
- function pollinationsImage(prompt) {
+ var STYLE = ', highly detailed digital art, cinematic lighting, vibrant colors, sharp focus, 8k, masterpiece';
+function enrich(p) { var t = String(p || '').trim(); return t ? (t + STYLE) : t; }
+function pollinationsUrl(prompt, model) {
   var seed = Math.floor(Math.random() * 1000000);
-  return Promise.resolve('https://image.pollinations.ai/prompt/' + encodeURIComponent(prompt) + '?width=768&height=768&seed=' + seed + '&model=flux');
+  return 'https://image.pollinations.ai/prompt/' + encodeURIComponent(prompt) +
+   '?model=' + model + '&width=1024&height=1024&nologo=true&seed=' + seed;
+}
+function tryImage(src) {
+  return new Promise(function (resolve, reject) {
+   var img = new Image();
+   img.crossOrigin = 'anonymous';
+   var t = setTimeout(function () { reject(new Error('timeout')); }, 45000);
+   img.onload = function () { clearTimeout(t); if (img.naturalWidth > 64) resolve(img); else reject(new Error('tiny')); };
+   img.onerror = function () { clearTimeout(t); reject(new Error('img')); };
+   img.src = src;
+  });
 }
 
  function composeWatermark(img) {
@@ -5221,6 +5234,13 @@ body{top:0!important}
   try { if (window.hbAiThread) window.hbAiThread.save('assistant', 'دي الصورة اللي طلبتها: ' + shown); } catch (e) {}
 }
 
+ function tryPollinations(p) {
+  var models = ['flux', 'turbo'];
+  return models.reduce(function (chain, m) {
+   return chain.catch(function () { return tryImage(pollinationsUrl(p, m)); });
+  }, Promise.reject(new Error('start')));
+ }
+
  function drawImage(prompt) {
   var box = document.getElementById('hb-ai-messages');
   if (!box) return;
@@ -5231,20 +5251,15 @@ body{top:0!important}
   var shown = prompt;
 
   translatePrompt(prompt).then(function (en) {
-   var p = en || prompt;
-   var gen = GEMINI_KEY ? geminiImage(p) : Promise.resolve(null);
-   return gen.catch(function () { return null; }).then(function (dataUrl) {
-    if (dataUrl) return dataUrl;
-    return pollinationsImage(p);
-   });
-  }).then(function (src) {
-   return loadImage(src, true)
-    .then(function (img) { return composeWatermark(img).then(function (out) { paintResult(wrap, out, shown); }); })
-    .catch(function () {
-     return loadImage(src, false).then(function (img) {
-      paintResult(wrap, { url: src, tainted: true }, shown);
-     });
-    });
+   var p = enrich(en || prompt);
+   if (GEMINI_KEY) {
+    return geminiImage(p).then(function (d) { return loadImage(d, true); })
+     .catch(function () { return tryPollinations(p); });
+   }
+   return tryPollinations(p);
+  }).then(function (img) {
+   return composeWatermark(img).then(function (out) { paintResult(wrap, out, shown); })
+    .catch(function () { paintResult(wrap, { url: img.src, tainted: true }, shown); });
   }).catch(function () {
    wrap.innerHTML = '<div class="hb12-state hb12-err">مش قادر أعمل الصورة دلوقتي. جرّب تاني بعد شوية 🙏</div>';
   });
