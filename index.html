@@ -5985,6 +5985,17 @@ footer{border-top:1px solid var(--hb-line);background:linear-gradient(180deg,rgb
 .hb-social-actions button svg{stroke:#cfe0ff !important;fill:none !important;width:18px;height:18px}
 .hb-social-actions button.hb14-liked svg{fill:#ff4d6d !important;stroke:#ff4d6d !important}
 
+/* منع أي سكرول أفقي من طبقات الخلفية */
+html{overflow-x:hidden}
+body{overflow-x:clip}
+#hb-bg-anim,.hb-bga-base,.hb-bga-stars,.hb-bga-blob{max-width:100vw}
+/* تباعد أقسام موحّد */
+section.container,.hb-top-section,.hb10-sec{margin-block:14px}
+/* شريط الفلاتر */
+.tools-panel,.chips,.filters{scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+.tools-panel input,.search-input{border-radius:14px !important}
+.tools-panel input:focus,.search-input:focus{outline:2px solid rgba(57,255,20,.55);outline-offset:1px}
+
 </style>
 <script id="hb16-script">
 /* ===== Hambooza 16: تحسينات الواجهة (JS) ===== */
