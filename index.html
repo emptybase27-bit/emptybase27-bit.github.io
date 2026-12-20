@@ -6374,4 +6374,105 @@ html,body{max-width:100%;overflow-x:clip}
 .hb-hero-inner p.hb-en > *:not(#hb-en-tag):not(img){display:none !important}
 
 </style>
+<style id="hb19-style">
+/* hb19 - change password card inside the account area */
+#hb-pw-card{margin-top:18px;padding:14px;border:1px solid rgba(156,255,53,.24);border-radius:16px;background:linear-gradient(150deg,rgba(20,37,27,.92),rgba(9,17,14,.92));box-shadow:inset 0 1px rgba(255,255,255,.03)}
+#hb-pw-card h3{margin:0 0 4px;font-size:15px;font-weight:600;color:#caff86}
+#hb-pw-card label{display:block;margin:10px 0 5px;font-size:13px;font-weight:500;color:#e7f7e2}
+#hb-pw-card input{display:block;width:100%;box-sizing:border-box;min-height:46px;padding:11px 13px;border-radius:12px;border:1px solid rgba(156,255,53,.25);background:#050d09;color:#f4ffe9;font:inherit}
+#hb-pw-card input:focus{outline:2px solid #caff59;outline-offset:2px}
+#hb-pw-card .hb-auth-btn{width:100%;margin-top:12px}
+#hb-pw-card .hb-auth-hint{margin:8px 0 0;font-size:12px;line-height:1.7;color:#a9bba9}
+
+</style>
+<script id="hb19-script">
+/* hb19 - change password inside the account panel (Supabase updateUser) */
+(function () {
+ if (window.__hb19) return;
+ window.__hb19 = 1;
+
+ var CARD =
+  '<div class="hb-pw-card" id="hb-pw-card">' +
+   '<h3>تغيير كلمة المرور</h3>' +
+   '<label for="hb-pw-new">كلمة المرور الجديدة</label>' +
+   '<input id="hb-pw-new" type="password" minlength="8" autocomplete="new-password" placeholder="8 أحرف على الأقل">' +
+   '<label for="hb-pw-confirm">تأكيد كلمة المرور</label>' +
+   '<input id="hb-pw-confirm" type="password" minlength="8" autocomplete="new-password" placeholder="اكتبها مرة تانية">' +
+   '<button class="hb-auth-btn" type="button" id="hb-pw-save">حفظ كلمة المرور</button>' +
+   '<p class="hb-auth-hint" id="hb-pw-note">لو وصلت من لينك استعادة في الإيميل، اكتب كلمة المرور الجديدة هنا واحفظ.</p>' +
+  '</div>';
+
+ function db() { return window.hbSupabase || null; }
+
+ function say(msg, ok) {
+  var s = document.getElementById('hb-auth-status');
+  if (s) { s.textContent = msg; s.style.color = ok ? '#9bff9b' : '#ffb4b4'; }
+ }
+
+ function ensure() {
+  var view = document.getElementById('hb-auth-view');
+  if (!view) return;
+  var logged = view.querySelector('#hb-logout') || view.querySelector('#hb-profile-name');
+  if (!logged) return;
+  if (view.querySelector('#hb-pw-card')) return;
+  var holder = document.createElement('div');
+  holder.innerHTML = CARD;
+  view.appendChild(holder.firstChild);
+  var btn = document.getElementById('hb-pw-save');
+  if (btn) btn.addEventListener('click', save);
+ }
+
+ async function save() {
+  var a = document.getElementById('hb-pw-new');
+  var b = document.getElementById('hb-pw-confirm');
+  var btn = document.getElementById('hb-pw-save');
+  var p1 = (a && a.value) || '';
+  var p2 = (b && b.value) || '';
+  if (p1.length < 8) { say('كلمة المرور لازم 8 أحرف على الأقل.', false); if (a) a.focus(); return; }
+  if (p1 !== p2) { say('كلمتين المرور مش متطابقتين.', false); if (b) b.focus(); return; }
+  var s = db();
+  if (!s || !s.auth) { say('مش قادر أوصل للسيرفر دلوقتي. حدّث الصفحة وجرّب تاني.', false); return; }
+  var sess = null;
+  try { var r = await s.auth.getSession(); sess = r && r.data && r.data.session; } catch (e) {}
+  if (!sess) { say('سجّل دخول الأول، وبعدها تقدر تغيّر كلمة المرور.', false); return; }
+  var old = btn ? btn.textContent : '';
+  if (btn) { btn.disabled = true; btn.textContent = 'بيتم الحفظ...'; }
+  try {
+   var res = await s.auth.updateUser({ password: p1 });
+   if (res && res.error) throw res.error;
+   if (a) a.value = '';
+   if (b) b.value = '';
+   say('تم تغيير كلمة المرور بنجاح. استخدم كلمة المرور الجديدة من الآن.', true);
+  } catch (err) {
+   say('مش قادر أغيّر كلمة المرور: ' + ((err && err.message) || 'حاول تاني'), false);
+  } finally {
+   if (btn) { btn.disabled = false; btn.textContent = old; }
+  }
+ }
+
+ function watch() {
+  var view = document.getElementById('hb-auth-view');
+  if (view) {
+   new MutationObserver(ensure).observe(view, { childList: true, subtree: true });
+   ensure();
+  } else {
+   setTimeout(watch, 400);
+  }
+ }
+
+ function recovery() {
+  var h = (location.hash || '') + '&' + (location.search || '');
+  if (!/type=recovery|recovery_token|access_token=/.test(h)) return;
+  setTimeout(function () {
+   var t = document.getElementById('hb-account-trigger');
+   if (t) t.click();
+   setTimeout(function () { var f = document.getElementById('hb-pw-new'); if (f) f.focus(); }, 900);
+  }, 1400);
+ }
+
+ if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { watch(); setTimeout(recovery, 900); });
+ else { watch(); setTimeout(recovery, 900); }
+})();
+
+</script>
 </body></html>
