@@ -5821,8 +5821,9 @@ html.hb13js .game-img[data-hb14-in]{opacity:1 !important;background-image:none !
   if (m4) return m4[1] + ' likes';
   var m5 = /^(\d+) تحميل · (\d+) تقييم · (\d+) تعليق$/.exec(k);
   if (m5) return m5[1] + ' downloads · ' + m5[2] + ' ratings · ' + m5[3] + ' comments';
+  var MONTHS = { 'يناير': 'January', 'فبراير': 'February', 'مارس': 'March', 'أبريل': 'April', 'ابريل': 'April', 'مايو': 'May', 'يونيو': 'June', 'يوليو': 'July', 'أغسطس': 'August', 'اغسطس': 'August', 'سبتمبر': 'September', 'أكتوبر': 'October', 'اكتوبر': 'October', 'نوفمبر': 'November', 'ديسمبر': 'December' };
   var mg = /^هدية النهاردة · (.+)$/.exec(k);
-  if (mg) return "Today's gift · " + mg[1].replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); });
+  if (mg) return "Today's gift · " + mg[1].replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); }).replace(/[\u0600-\u06FF]+/g, function (w) { return MONTHS[w] || w; });
   var ar2en = function (x) { return x.replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); }); };
   var m6 = /^([\u0660-\u0669\d]+)\s*تحميل$/.exec(k);
   if (m6) return ar2en(m6[1]) + ' downloads';
@@ -5903,6 +5904,10 @@ html.hb13js .game-img[data-hb14-in]{opacity:1 !important;background-image:none !
    var tn = null;
    for (var i = 0; i < p.childNodes.length; i++) { if (p.childNodes[i].nodeType === 3) { tn = p.childNodes[i]; break; } }
    if (tn) { p.hbOrigNode = tn; p.removeChild(tn); }
+   for (var j = p.childNodes.length - 1; j >= 0; j--) {
+    var cn = p.childNodes[j];
+    if (cn.nodeType === 3 && /[\u0600-\u06FF]/.test(cn.nodeValue || '')) { p.removeChild(cn); }
+   }
    var sp = document.createElement('span');
    sp.id = 'hb-en-tag';
    sp.textContent = en + ' ';
