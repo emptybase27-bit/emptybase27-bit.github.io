@@ -5912,6 +5912,22 @@ html.hb13js .game-img[data-hb14-in]{opacity:1 !important;background-image:none !
    sp.id = 'hb-en-tag';
    sp.textContent = en + ' ';
    p.insertBefore(sp, p.firstChild);
+   if (!p.hbObs) {
+    p.hbObs = new MutationObserver(function () {
+     if (lang !== 'en') return;
+     for (var k = p.childNodes.length - 1; k >= 0; k--) {
+      var kd = p.childNodes[k];
+      if (kd.nodeType === 3 && (kd.nodeValue || '').replace(/\s/g, '')) { p.removeChild(kd); }
+     }
+     if (!p.querySelector('#hb-en-tag')) {
+      var s3 = document.createElement('span');
+      s3.id = 'hb-en-tag';
+      s3.textContent = en + ' ';
+      p.insertBefore(s3, p.firstChild);
+     }
+    });
+    p.hbObs.observe(p, { childList: true, subtree: true, characterData: true });
+   }
   } else if (p.hbOrigNode && p.querySelector('#hb-en-tag')) {
    var s2 = p.querySelector('#hb-en-tag');
    if (s2) p.removeChild(s2);
