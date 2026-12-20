@@ -5761,6 +5761,11 @@ html.hb13js .game-img[data-hb14-in]{opacity:1 !important;background-image:none !
 
  var ATTRS = ['placeholder', 'aria-label', 'title', 'alt'];
  var STORE = new WeakMap();      // textnode -> original text
+ var REV = {};                   // normalized english -> arabic original
+ (function () {
+  for (var k in DICT) { if (!Object.prototype.hasOwnProperty.call(DICT, k)) continue; var v = DICT[k];
+   if (typeof v === 'string' && v) { var nv = norm(v); if (!(nv in REV)) REV[nv] = k; } }
+ })();
  var ASTORE = new WeakMap();     // element -> {attr: original}
  var lang = 'ar';
  var applying = false;
@@ -5824,6 +5829,9 @@ html.hb13js .game-img[data-hb14-in]{opacity:1 !important;background-image:none !
    if (t) { if (!STORE.has(n)) STORE.set(n, orig); n.nodeValue = orig.replace(norm(orig), t); }
   } else if (STORE.has(n)) {
    n.nodeValue = STORE.get(n);
+  } else {
+   var cur = n.nodeValue, ck = norm(cur), back = REV[ck];
+   if (back) n.nodeValue = cur.replace(ck, back);
   }
  }
 
