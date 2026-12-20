@@ -6170,6 +6170,11 @@ header nav{ -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10px,#00
   nav.style.setProperty('-webkit-mask-image', 'none', 'important');
   nav.style.setProperty('mask-image', 'none', 'important');
   nav.style.setProperty('justify-content', 'center', 'important');
+  // أخفي زرارين زيادة على الموبايل بس (المزيد + شارك) عشان الشريط يفضل سطرين
+  Array.prototype.forEach.call(nav.children, function (c) {
+   var t = (c.textContent || '').trim();
+   if (t === 'المزيد' || t === 'More' || t === 'شارك' || t === 'Share') c.style.setProperty('display', 'none', 'important');
+  });
  }
 
  function run() { heroCtas(); headings(); skeletons(); reveal(); speed(); navWrap(); }
