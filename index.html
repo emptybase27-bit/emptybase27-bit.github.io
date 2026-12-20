@@ -5900,6 +5900,7 @@ html.hb13js .game-img[data-hb14-in]{opacity:1 !important;background-image:none !
   if (!p) return;
   var en = 'Your world of games starts here!';
   if (lang === 'en') {
+   p.classList.add('hb-en');
    if (!p.querySelector('#hb-en-tag')) {
     var sp = document.createElement('span');
     sp.id = 'hb-en-tag';
@@ -5920,6 +5921,7 @@ html.hb13js .game-img[data-hb14-in]{opacity:1 !important;background-image:none !
     }
    }
   } else {
+   p.classList.remove('hb-en');
    var s2 = p.querySelector('#hb-en-tag');
    if (s2) p.removeChild(s2);
    if (p.hbWrap) {
@@ -6372,6 +6374,9 @@ html,body{max-width:100%;overflow-x:clip}
 /* keep like/comment buttons readable: wrap instead of squeezing */
 .game-card .hb-social-actions{flex-wrap:wrap !important;gap:8px !important;row-gap:8px !important}
 .game-card .hb-social-actions .hb-social-like,.game-card .hb-social-actions .hb-social-comments-toggle{width:auto !important;min-width:104px !important;flex:1 1 auto !important;justify-content:center !important;padding-inline:10px !important;box-sizing:border-box !important;overflow:visible !important}
+
+/* English hero tagline: only the translated line shows */
+.hb-hero-inner p.hb-en > *:not(#hb-en-tag):not(img){display:none !important}
 
 </style>
 </body></html>
