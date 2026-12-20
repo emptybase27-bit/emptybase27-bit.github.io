@@ -5629,6 +5629,13 @@ html.hb13js .game-img[data-hb14-in]{opacity:1 !important;background-image:none !
   'كل ألعاب حمبوظة في مكان واحد — اختر لعبتك وحمّلها على طول.': 'Every Hambooza game in one place. Pick one and download it.',
   'آخر تحديثات الألعاب والموقع أول بأول.': 'The latest game and site updates, as they happen.',
   'اللي جاي أقوى — تابعنا قبل النزول.': 'The best is coming. Follow us before launch.',
+  'تخطَّ إلى الألعاب': 'Skip to games',
+  'عرض كل الألعاب': 'View all games',
+  'قارن': 'Compare',
+  'مقارنة': 'Compare',
+  'شوفها وحمّلها': 'View & download',
+  'مفيش ألعاب في المفضلة لسه. اضغط القلب على أي لعبة.': 'No favourites yet. Tap the heart on any game.',
+  'لسه مفيش نشاط الأسبوع ده. حمّل لعبة، قيّمها، أو اكتب تعليق — واللعبة اللي عليها أعلى نشاط تبقى لعبة الأسبوع وتتعلّق فوق.': 'No activity this week yet. Download a game, rate it or leave a comment. The game with the most activity becomes the game of the week and is pinned on top.',
   '🌐 اللغة': '🌐 Language',
   'شارك': 'Share',
   'ألعابي المفضلة': 'My favourites',
@@ -5766,6 +5773,12 @@ html.hb13js .game-img[data-hb14-in]{opacity:1 !important;background-image:none !
   if (k2 && k2 !== k && DICT[k2]) return DICT[k2] + ' ' + k.slice(k2.length).trim();
   var m = /^باقي\s+(\d+)\s*ساعة\s*و\s*(\d+)\s*دقيقة$/.exec(k);
   if (m) return m[1] + 'h ' + m[2] + 'm left';
+  var m3 = /^التعليقات \((\d+)\)$/.exec(k);
+  if (m3) return 'Comments (' + m3[1] + ')';
+  var m4 = /^لايك (\d+)$/.exec(k);
+  if (m4) return m4[1] + ' likes';
+  var m5 = /^(\d+) تحميل · (\d+) تقييم · (\d+) تعليق$/.exec(k);
+  if (m5) return m5[1] + ' downloads · ' + m5[2] + ' ratings · ' + m5[3] + ' comments';
   var m2 = /^باقي\s+(\d+)\s*دقيقة$/.exec(k);
   if (m2) return m2[1] + 'm left';
   return null;
