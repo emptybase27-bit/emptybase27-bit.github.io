@@ -5546,7 +5546,7 @@ html.hb13js .game-img[data-hb14-in]{opacity:1 !important;background-image:none !
   for (var i = 0; i < imgs.length; i++) {
    var im = imgs[i];
    if (im.dataset.hb14In) continue;
-   if (im.complete && im.naturalWidth > 0) { im.dataset.hb14In = '1'; im.classList.add('hb13-in'); }
+   if (im.naturalWidth > 0) { im.dataset.hb14In = '1'; im.classList.add('hb13-in'); }
    else if (!im.dataset.hb14Bound) {
     im.dataset.hb14Bound = '1';
     im.addEventListener('load', function () { this.dataset.hb14In = '1'; this.classList.add('hb13-in'); });
