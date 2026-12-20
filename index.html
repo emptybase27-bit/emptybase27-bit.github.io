@@ -5900,38 +5900,34 @@ html.hb13js .game-img[data-hb14-in]{opacity:1 !important;background-image:none !
   if (!p) return;
   var en = 'Your world of games starts here!';
   if (lang === 'en') {
-   if (p.querySelector('#hb-en-tag')) return;
-   var tn = null;
-   for (var i = 0; i < p.childNodes.length; i++) { if (p.childNodes[i].nodeType === 3) { tn = p.childNodes[i]; break; } }
-   if (tn) { p.hbOrigNode = tn; p.removeChild(tn); }
-   for (var j = p.childNodes.length - 1; j >= 0; j--) {
-    var cn = p.childNodes[j];
-    if (cn.nodeType === 3 && /[\u0600-\u06FF]/.test(cn.nodeValue || '')) { p.removeChild(cn); }
+   if (!p.querySelector('#hb-en-tag')) {
+    var sp = document.createElement('span');
+    sp.id = 'hb-en-tag';
+    sp.textContent = en + ' ';
+    p.insertBefore(sp, p.firstChild);
    }
-   var sp = document.createElement('span');
-   sp.id = 'hb-en-tag';
-   sp.textContent = en + ' ';
-   p.insertBefore(sp, p.firstChild);
-   if (!p.hbObs) {
-    p.hbObs = new MutationObserver(function () {
-     if (lang !== 'en') return;
-     for (var k = p.childNodes.length - 1; k >= 0; k--) {
-      var kd = p.childNodes[k];
-      if (kd.nodeType === 3 && (kd.nodeValue || '').replace(/\s/g, '')) { p.removeChild(kd); }
+   if (!p.hbWrap) {
+    for (var i = 0; i < p.childNodes.length; i++) {
+     var cn = p.childNodes[i];
+     if (cn.nodeType === 3) {
+      var w = document.createElement('span');
+      w.style.display = 'none';
+      p.insertBefore(w, cn);
+      w.appendChild(cn);
+      p.hbWrap = w;
+      break;
      }
-     if (!p.querySelector('#hb-en-tag')) {
-      var s3 = document.createElement('span');
-      s3.id = 'hb-en-tag';
-      s3.textContent = en + ' ';
-      p.insertBefore(s3, p.firstChild);
-     }
-    });
-    p.hbObs.observe(p, { childList: true, subtree: true, characterData: true });
+    }
    }
-  } else if (p.hbOrigNode && p.querySelector('#hb-en-tag')) {
+  } else {
    var s2 = p.querySelector('#hb-en-tag');
    if (s2) p.removeChild(s2);
-   p.insertBefore(p.hbOrigNode, p.firstChild);
+   if (p.hbWrap) {
+    var txt = p.hbWrap.firstChild;
+    if (txt) p.insertBefore(txt, p.hbWrap);
+    p.removeChild(p.hbWrap);
+    p.hbWrap = null;
+   }
   }
  }
 
