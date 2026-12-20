@@ -4575,6 +4575,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
   html += '<div class="hb10-prize">' + svg(I.trophy, 15) + ' <span>' + esc(PRIZE) + '</span></div>';
   body.innerHTML = html;
+  painted.contest = true;
   var tm = document.getElementById('hb10-timer');
   if (tm) tm.textContent = weekLeft();
   body.querySelectorAll('[data-vote]').forEach(function (b) {
@@ -4625,8 +4626,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var rows = leaderRows();
   if (!rows.length) {
    body.innerHTML = '<div class="hb10-note">الترتيب لسه فاضي الأسبوع ده. حمّل لعبة، قيّمها، أو اكتب تعليق واسمك يظهر هنا.</div>';
+   painted.leaders = true;
    return;
   }
+  painted.leaders = true;
   body.innerHTML = '<div class="hb10-leads">' + rows.slice(0, 3).map(leaderRow).join('') + '</div>' +
    (rows.length > 3 ? '<button type="button" class="hb10-all" id="hb10-all-btn">شوف الـ' + rows.length + ' كلهم</button>' : '');
   var a = document.getElementById('hb10-all-btn');
@@ -4643,28 +4646,31 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  }
 
  /* ---------- boot ---------- */
- var retries = 0;
+ var painted = { contest: false, leaders: false };
+ var watchTimer = null;
  function paintBoth() { try { renderContest(); } catch (e) {} try { renderLeaders(); } catch (e) {} }
- function emptyBodies() {
-  var a = document.querySelector('#hb10-contest .hb10-body');
-  var b = document.querySelector('#hb10-leaders .hb10-body');
-  return (a && !a.innerHTML) || (b && !b.innerHTML);
+ function watch() {
+  if (watchTimer) return;
+  var n = 0;
+  watchTimer = setInterval(function () {
+   n++;
+   if ((painted.contest && painted.leaders) || n > 12) { clearInterval(watchTimer); watchTimer = null; return; }
+   paintBoth();
+   if (n === 4 || n === 8) {
+    loadWeek().then(paintBoth, paintBoth);
+    loadVote().then(paintBoth, paintBoth);
+    loadLeaders().then(paintBoth, paintBoth);
+   }
+  }, 4000);
  }
  function loadAll() {
   mount();
-  return loadGames()
-   .then(function () {
-    return Promise.all([
-     loadWeek().then(paintBoth, paintBoth),
-     loadVote().then(paintBoth, paintBoth),
-     loadLeaders().then(paintBoth, paintBoth)
-    ]);
-   })
-   .catch(function (e) { if (window.console) console.warn('hb10', e && e.message ? e.message : e); })
-   .then(function () {
-    paintBoth();
-    if (emptyBodies() && retries < 3) { retries++; setTimeout(loadAll, 2000); }
-   });
+  var a = loadGames().then(function () { return loadWeek(); }).then(paintBoth, paintBoth);
+  var b = loadVote().then(paintBoth, paintBoth);
+  var c = loadLeaders().then(paintBoth, paintBoth);
+  return Promise.all([a, b, c]).catch(function (e) {
+   if (window.console) console.warn('hb10', e && e.message ? e.message : e);
+  }).then(function () { paintBoth(); watch(); });
  }
  function boot() {
   if (ready || !window.hbSupabase) return;
@@ -4723,6 +4729,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 body{top:0!important}
 .goog-text-highlight{background:none!important;box-shadow:none!important}
 #hb-gt-slot{position:absolute!important;left:-9999px!important;top:-9999px!important;height:0!important;overflow:hidden!important}
+
+.hb12-actions{display:flex;justify-content:flex-start;margin-top:6px}
+.hb12-save{display:inline-flex;align-items:center;gap:6px;background:rgba(47,224,107,.14);border:1px solid rgba(47,224,107,.45);color:#9ff0b4;border-radius:10px;padding:7px 12px;font:800 .74rem Tahoma,sans-serif;text-decoration:none;cursor:pointer}
+.hb12-save:hover{background:rgba(47,224,107,.24)}
 
 </style>
 <script id="hb11-script">
@@ -5066,22 +5076,24 @@ body{top:0!important}
 
 </script>
 <script id="hb12-script">
-/* ===== Hambooza 12: المساعد يعمل صور — Pollinations (مجاني، بدون مفتاح) ===== */
+/* ===== Hambooza 12: المساعد يعمل صور + علامة 7 على canvas + حفظ ===== */
 (function () {
  'use strict';
  if (window.__hb12Loaded) return;
  window.__hb12Loaded = 1;
+
+ /* لو حطيت مفتاح Google AI Studio هنا، الصور هتتولد بجيميني. فاضي = Pollinations. */
+ var GEMINI_KEY = '';
+ var GEMINI_MODEL = 'gemini-2.5-flash-image';
 
  var VERB = /(اعمل|أعمل|ارسم|أرسم|صمم|ولّد|ولد|اصنع|أصنع|اعملي|ارسملي|generate|draw|create|make|imagine)/i;
  var NOUN = /(صوره|صورة|صور|رسمه|رسمة|ايميج|إيميج|image|picture|pic|photo|artwork|art)/i;
 
  function $(s, r) { return (r || document).querySelector(s); }
  function el(t, cls, html) { var n = document.createElement(t); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; }
+ function hasArabic(s) { return /[\u0600-\u06FF]/.test(String(s || '')); }
+ function wantsImage(q) { var s = String(q || ''); return VERB.test(s) && NOUN.test(s); }
 
- function wantsImage(q) {
-  var s = String(q || '');
-  return VERB.test(s) && NOUN.test(s);
- }
  function promptOf(q) {
   var p = String(q || '');
   p = p.replace(/^\s*(يا\s+)?(حمبوظه|حمبوزه|حمبوظة|مساعد|بوت)\s*/i, ' ');
@@ -5091,25 +5103,83 @@ body{top:0!important}
   p = p.replace(/(لي|لى|لنا)\b/g, ' ');
   p = p.replace(/\b(of|a|an|the|me)\b/gi, ' ');
   p = p.replace(/[،,.!?؟]+/g, ' ');
-  p = p.replace(/\s+/g, ' ').trim();
-  return p;
-}
- function hasArabic(s) { return /[\u0600-\u06FF]/.test(String(s || '')); }
+  return p.replace(/\s+/g, ' ').trim();
+ }
+
  function translatePrompt(prompt) {
   if (!hasArabic(prompt)) return Promise.resolve(prompt);
-  var u = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(prompt) + '&langpair=ar|en';
-  return fetch(u).then(function (r) { return r.ok ? r.json() : null; })
+  var g = 'https://translate.googleapis.com/translate_a/single?client=gtx&sl=ar&tl=en&dt=t&q=' + encodeURIComponent(prompt);
+  return fetch(g).then(function (r) { return r.ok ? r.json() : null; })
    .then(function (d) {
-    var t = d && d.responseData ? String(d.responseData.translatedText || '') : '';
-    t = t.replace(/\s+/g, ' ').trim();
-    return (t && t.length > 1) ? t : prompt;
+    var t = d && d[0] ? d[0].map(function (x) { return x[0] || ''; }).join('') : '';
+    t = String(t).replace(/\s+/g, ' ').trim();
+    if (t && t.length > 1) return t;
+    throw new Error('gtx');
    })
-   .catch(function () { return prompt; });
+   .catch(function () {
+    var u = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(prompt) + '&langpair=ar|en';
+    return fetch(u).then(function (r) { return r.ok ? r.json() : null; })
+     .then(function (d) {
+      var t = d && d.responseData ? String(d.responseData.translatedText || '') : '';
+      t = t.replace(/\s+/g, ' ').trim();
+      return (t && t.length > 1) ? t : prompt;
+     })
+     .catch(function () { return prompt; });
+   });
  }
- function imgUrl(prompt, seed) {
-  return 'https://image.pollinations.ai/prompt/' + encodeURIComponent(prompt) +
-   '?width=768&height=768&seed=' + seed + '&model=flux';
+
+ function geminiImage(prompt) {
+  var u = 'https://generativelanguage.googleapis.com/v1beta/models/' + GEMINI_MODEL + ':generateContent?key=' + encodeURIComponent(GEMINI_KEY);
+  var body = { contents: [{ parts: [{ text: 'Generate a high quality image: ' + prompt }] }] };
+  return fetch(u, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) })
+   .then(function (r) { return r.ok ? r.json() : null; })
+   .then(function (d) {
+    var parts = d && d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts;
+    if (!parts) throw new Error('gemini');
+    for (var i = 0; i < parts.length; i++) {
+     var inl = parts[i].inlineData || parts[i].inline_data;
+     if (inl && inl.data) return 'data:' + (inl.mimeType || inl.mime_type || 'image/png') + ';base64,' + inl.data;
+    }
+    throw new Error('gemini-empty');
+   });
  }
+ function pollinationsImage(prompt) {
+  var seed = Math.floor(Math.random() * 1000000);
+  return Promise.resolve('https://image.pollinations.ai/prompt/' + encodeURIComponent(prompt) + '?width=768&height=768&seed=' + seed + '&model=flux');
+}
+
+ function composeWatermark(img) {
+  return new Promise(function (resolve, reject) {
+   try {
+    var c = document.createElement('canvas');
+    c.width = img.naturalWidth || 768;
+    c.height = img.naturalHeight || 768;
+    var g = c.getContext('2d');
+    g.drawImage(img, 0, 0, c.width, c.height);
+    var size = Math.max(11, Math.round(c.width * 0.021));
+    g.font = '800 ' + size + 'px Arial, Helvetica, sans-serif';
+    g.textBaseline = 'bottom';
+    g.fillStyle = 'rgba(255,255,255,0.58)';
+    g.shadowColor = 'rgba(0,0,0,0.55)';
+    g.shadowBlur = Math.max(2, Math.round(size * 0.3));
+    g.fillText('7', Math.round(c.width * 0.022), c.height - Math.round(c.height * 0.016));
+    c.toBlob(function (blob) {
+     if (!blob) return reject(new Error('blob'));
+     resolve({ url: URL.createObjectURL(blob), blob: blob, w: c.width, h: c.height });
+    }, 'image/png');
+   } catch (e) { reject(e); }
+  });
+}
+ function loadImage(src, cors) {
+  return new Promise(function (resolve, reject) {
+   var img = new Image();
+   if (cors && src.indexOf('data:') !== 0) img.crossOrigin = 'anonymous';
+   img.onload = function () { resolve(img); };
+   img.onerror = function () { reject(new Error('img')); };
+   img.src = src;
+  });
+}
+
  function botBubble(text) {
   var box = document.getElementById('hb-ai-messages');
   if (!box) return;
@@ -5129,6 +5199,28 @@ body{top:0!important}
   try { if (window.hbAiThread) window.hbAiThread.save('user', text); } catch (e) {}
  }
 
+ function paintResult(wrap, out, shown) {
+  var box = document.getElementById('hb-ai-messages');
+  wrap.innerHTML = '';
+  var frame = el('div', 'hb12-frame');
+  var im = el('img', 'hb12-img');
+  im.alt = shown;
+  im.src = out.url;
+  frame.appendChild(im);
+  if (out.tainted) frame.appendChild(el('div', 'hb12-wm', '7'));
+  wrap.appendChild(frame);
+  if (!out.tainted && out.blob) {
+   var row = el('div', 'hb12-actions');
+   var a = el('a', 'hb12-save', 'حفظ الصورة');
+   a.href = out.url;
+   a.download = 'hambooza-7.png';
+   row.appendChild(a);
+   wrap.appendChild(row);
+  }
+  if (box) box.scrollTop = box.scrollHeight;
+  try { if (window.hbAiThread) window.hbAiThread.save('assistant', 'دي الصورة اللي طلبتها: ' + shown); } catch (e) {}
+}
+
  function drawImage(prompt) {
   var box = document.getElementById('hb-ai-messages');
   if (!box) return;
@@ -5136,51 +5228,25 @@ body{top:0!important}
   wrap.innerHTML = '<div class="hb12-state">برسم الصورة… ثانية واحدة 🎨</div>';
   box.appendChild(wrap);
   box.scrollTop = box.scrollHeight;
+  var shown = prompt;
 
-  var tries = 0;
-  function attempt() {
-   tries++;
-   var seed = Math.floor(Math.random() * 1000000);
-   var img = new Image();
-   img.className = 'hb12-img';
-   img.alt = prompt;
-   img.loading = 'eager';
-   img.decoding = 'async';
-   var done = false;
-   var timer = setTimeout(function () {
-    if (done) return;
-    done = true;
-    if (tries < 2) attempt(); else fail();
-   }, 45000);
-   img.onload = function () {
-    if (done) return;
-    done = true;
-    clearTimeout(timer);
-    wrap.innerHTML = '';
-    var frame = el('div', 'hb12-frame');
-    frame.appendChild(img);
-    var wm = el('div', 'hb12-wm', '7');
-    wm.setAttribute('aria-label', '7');
-    frame.appendChild(wm);
-    wrap.appendChild(frame);
-    box.scrollTop = box.scrollHeight;
-    try { if (window.hbAiThread) window.hbAiThread.save('assistant', 'دي الصورة اللي طلبتها: ' + prompt); } catch (e) {}
-   };
-   img.onerror = function () {
-    if (done) return;
-    done = true;
-    clearTimeout(timer);
-    if (tries < 2) { attempt(); return; }
-    fail();
-   };
-   img.src = imgUrl(prompt, seed);
-  }
-  function fail() {
-   wrap.innerHTML = '<div class="hb12-state hb12-err">مش قادر أعمل الصورة دلوقتي. جرّب تاني بعد شوية 🙏</div>';
-  }
   translatePrompt(prompt).then(function (en) {
-   prompt = en;
-   attempt();
+   var p = en || prompt;
+   var gen = GEMINI_KEY ? geminiImage(p) : Promise.resolve(null);
+   return gen.catch(function () { return null; }).then(function (dataUrl) {
+    if (dataUrl) return dataUrl;
+    return pollinationsImage(p);
+   });
+  }).then(function (src) {
+   return loadImage(src, true)
+    .then(function (img) { return composeWatermark(img).then(function (out) { paintResult(wrap, out, shown); }); })
+    .catch(function () {
+     return loadImage(src, false).then(function (img) {
+      paintResult(wrap, { url: src, tainted: true }, shown);
+     });
+    });
+  }).catch(function () {
+   wrap.innerHTML = '<div class="hb12-state hb12-err">مش قادر أعمل الصورة دلوقتي. جرّب تاني بعد شوية 🙏</div>';
   });
 }
 
@@ -5202,14 +5268,10 @@ body{top:0!important}
    return;
   }
   botBubble('تمام، برسم «' + prompt + '» 🎨');
-  setTimeout(function () { drawImage(prompt); }, 350);
+  setTimeout(function () { drawImage(prompt); }, 300);
  }, true);
 
- window.hb12 = {
-  draw: function (p) { var x = promptOf(p) || p; drawImage(x); },
-  wants: wantsImage,
-  prompt: promptOf
- };
+ window.hb12 = { draw: function (p) { drawImage(promptOf(p) || p); }, wants: wantsImage, prompt: promptOf, gemini: !!GEMINI_KEY };
 })();
 
 </script>
