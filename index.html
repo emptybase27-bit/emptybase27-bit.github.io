@@ -5644,11 +5644,11 @@ html.hb13js .game-img[data-hb14-in]{opacity:1 !important;background-image:none !
   'تخطي إلى الألعاب': 'Skip to games',
   'الرئيسية': 'Home',
   'الألعاب': 'Games',
-  'اطلب لعبة': 'Request a game',
+  'اطلب لعبة': 'Request',
   'عن المطور': 'About',
-  'تقديم مطور': 'Submit a game',
+  'تقديم مطور': 'Submit',
   'في اي بي مجانا': 'Free VIP',
-  'حسابك الشخصي': 'Your account',
+  'حسابك الشخصي': 'Account',
   'المزيد': 'More',
   'اللغة': 'Language',
   'ألعاب حمبوظة': 'Hambooza Games',
@@ -6032,6 +6032,12 @@ p,span,a,li,button{letter-spacing:normal}
 /* صف معلومات مرتب في الكارت */
 .game-meta{display:flex !important;gap:6px;flex-wrap:wrap;margin:2px 0 0 !important}
 .game-meta span{font-size:10.5px;font-weight:700;color:#a9f5bb;border:1px solid rgba(57,255,20,.24);background:rgba(57,255,20,.07);padding:3px 9px;border-radius:999px;line-height:1.5}
+
+/* شريط الهيدر: سكرول ناعم بحدود واضحة من غير قطع نص */
+header nav{scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;scrollbar-width:none;-ms-overflow-style:none;padding-inline:4px}
+header nav::-webkit-scrollbar{display:none}
+header nav > *{scroll-snap-align:start;flex:0 0 auto;white-space:nowrap}
+header nav{ -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%)}
 
 </style>
 <script id="hb16-script">
