@@ -5999,6 +5999,16 @@ section.container,.hb-top-section,.hb10-sec{margin-block:14px}
 .tools-panel input,.search-input{border-radius:14px !important}
 .tools-panel input:focus,.search-input:focus{outline:2px solid rgba(57,255,20,.55);outline-offset:1px}
 
+/* الخط الرسمي على كل الموقع */
+body,button,input,select,textarea,.game-title,.section-title,.hb-top-title,h1,h2,h3,h4,p,span,a,li,label{font-family:'IBM Plex Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif !important}
+body{font-synthesis-weight:none;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.game-title{letter-spacing:-.2px}
+/* سكرول أنكر تحت الهيدر الثابت */
+section[id],div[id^="hb-"],h2[id]{scroll-margin-top:86px}
+/* شريط الفلاتر: تلاشي على الحرف */
+.tools-panel{position:relative}
+.tools-panel::after{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:18px;background:linear-gradient(90deg,rgba(6,12,28,.9),rgba(6,12,28,0));pointer-events:none;border-radius:12px}
+
 </style>
 <script id="hb16-script">
 /* ===== Hambooza 16: تحسينات الواجهة (JS) ===== */
