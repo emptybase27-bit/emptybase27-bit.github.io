@@ -6156,7 +6156,18 @@ header nav{ -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10px,#00
   });
  }
 
- function run() { heroCtas(); headings(); skeletons(); reveal(); speed(); }
+ function navWrap() {
+  if (window.innerWidth > 520) return;
+  var nav = document.querySelector('header nav');
+  if (!nav) return;
+  nav.style.setProperty('flex-wrap', 'wrap', 'important');
+  nav.style.setProperty('overflow', 'visible', 'important');
+  nav.style.setProperty('-webkit-mask-image', 'none', 'important');
+  nav.style.setProperty('mask-image', 'none', 'important');
+  nav.style.setProperty('justify-content', 'center', 'important');
+ }
+
+ function run() { heroCtas(); headings(); skeletons(); reveal(); speed(); navWrap(); }
  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
  else run();
  [700, 1800, 3500, 6000].forEach(function (t) { setTimeout(run, t); });
