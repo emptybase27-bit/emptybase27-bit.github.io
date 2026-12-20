@@ -5492,6 +5492,14 @@ footer{margin-top:34px!important;padding:22px 5% 26px!important}
 /* سلاسة عامة */
 a,button,.btn,.filter-chip,.hb-tile,.game-card{transition:color .18s ease,background-color .18s ease,border-color .18s ease,transform .16s ease,box-shadow .2s ease}
 
+/* --- إصلاحات دقيقة --- */
+#hb13-top{bottom:calc(96px + env(safe-area-inset-bottom)) !important;width:38px !important;height:38px !important;opacity:.94}
+html.hb13js .game-img[data-hb14-in]{opacity:1 !important;background-image:none !important;animation:none !important}
+.hb14-empty{padding:16px 14px;border:1px dashed rgba(57,255,20,.26);border-radius:16px;background:rgba(255,255,255,.02);color:#9fb0c8;font-size:13.5px;line-height:1.75;text-align:center;margin:6px 0}
+.hb14-empty b{color:#d9e6ff;font-weight:600}
+.hb-social-actions button{min-width:34px;min-height:34px;display:inline-flex;align-items:center;justify-content:center}
+.hb-social-actions button svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2}
+
 </style>
 <script id="hb14-script">
 /* ===== Hambooza 14: تفاصيل الواجهة — 2026-12-20 ===== */
@@ -5531,10 +5539,64 @@ a,button,.btn,.filter-chip,.hb-tile,.game-card{transition:color .18s ease,backgr
   f.appendChild(wrap);
  }
 
- function run() { heroCta(); footer(); }
+
+ /* صور الألعاب اللي بتحمّل قبل ما السكربت يشتغل بتفضل مخفية — نظهرها */
+ function fixImages() {
+  var imgs = document.querySelectorAll('.game-img, .hb-top-img, .hb9-card img');
+  for (var i = 0; i < imgs.length; i++) {
+   var im = imgs[i];
+   if (im.dataset.hb14In) continue;
+   if (im.complete && im.naturalWidth > 0) { im.dataset.hb14In = '1'; im.classList.add('hb13-in'); }
+   else if (!im.dataset.hb14Bound) {
+    im.dataset.hb14Bound = '1';
+    im.addEventListener('load', function () { this.dataset.hb14In = '1'; this.classList.add('hb13-in'); });
+    im.addEventListener('error', function () { this.dataset.hb14In = '1'; this.classList.add('hb13-in'); });
+   }
+  }
+ }
+
+ /* حالة فاضية واضحة بدل صندوق فاضي */
+ var EMPTY = {
+  'hb10-contest': 'المسابقة بتتجدد كل أسبوع. <b>أول ما تتحمل لعبة الأسبوع، اسمها وسكورها بيظهروا هنا.</b>',
+  'hb10-leaders': 'مفيش ترتيب لسه. <b>أول ما الناس تحمل وتقيّم، أقوى اللاعبين بيظهروا هنا.</b>'
+ };
+ function emptyStates() {
+  Object.keys(EMPTY).forEach(function (id) {
+   var sec = document.getElementById(id);
+   if (!sec) return;
+   var body = sec.querySelector('.hb10-body');
+   if (!body) return;
+   var has = body.querySelector('.hb10-card, .hb10-row, .hb10-item, article, li, img, table');
+   var note = body.querySelector('.hb14-empty');
+   if (has) { if (note) note.remove(); return; }
+   if (note) return;
+   body.appendChild(el('div', 'hb14-empty', EMPTY[id]));
+   if (window.MutationObserver && !body.dataset.hb14Obs) {
+    body.dataset.hb14Obs = '1';
+    new MutationObserver(function () {
+     var h = body.querySelector('.hb10-card, .hb10-row, .hb10-item, article, li, img, table');
+     if (h) { var x = body.querySelector('.hb14-empty'); if (x) x.remove(); }
+    }).observe(body, { childList: true, subtree: true });
+   }
+  });
+ }
+
+ /* أيقونات أزرار التفاعل لو فاضية */
+ function socialIcons() {
+  var like = document.querySelectorAll('.hb-social-like');
+  for (var i = 0; i < like.length; i++) {
+   if (!like[i].innerHTML.trim()) like[i].innerHTML = '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9z"/></svg>';
+  }
+  var cm = document.querySelectorAll('.hb-social-comments-toggle');
+  for (var j = 0; j < cm.length; j++) {
+   if (!cm[j].innerHTML.trim()) cm[j].innerHTML = '<svg viewBox="0 0 24 24"><path d="M20 12a7.5 7.5 0 0 1-11 6.6L4.5 20l1.4-4A7.5 7.5 0 1 1 20 12z"/></svg>';
+  }
+ }
+
+ function run() { heroCta(); footer(); fixImages(); emptyStates(); socialIcons(); }
  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
  else run();
- [600, 1500, 3000, 5000].forEach(function (t) { setTimeout(run, t); });
+ [500, 1200, 2500, 4000, 6000, 9000].forEach(function (t) { setTimeout(run, t); });
 
  window.hb14 = { run: run };
 })();
