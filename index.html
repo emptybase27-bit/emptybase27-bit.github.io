@@ -5860,6 +5860,8 @@ html.hb13js .game-img[data-hb14-in]{opacity:1 !important;background-image:none !
   setDocLang(lang);
   setTimeout(function () { setDocLang(lang); }, 400);
   translateAll(document.body);
+  setTimeout(function () { var a2 = applying; applying = true; translateAll(document.body); applying = a2; }, 350);
+  setTimeout(function () { var a3 = applying; applying = true; translateAll(document.body); applying = a3; }, 1100);
   var t = document.title, tt = tr(t);
   if (lang === 'en' && tt) { if (!STORE.has(document.documentElement)) STORE.set(document.documentElement, t); document.title = tt; }
   else if (lang === 'ar' && STORE.has(document.documentElement)) document.title = STORE.get(document.documentElement);
