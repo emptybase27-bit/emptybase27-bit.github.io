@@ -5443,4 +5443,101 @@ html.hb13js #site-news,html.hb13js #upcoming-games,html.hb13js #about{content-vi
 })();
 
 </script>
+<style id="hb14-style">
+/* ===== Hambooza 14: طبقة الشكل والانطباع (2026-12-20) ===== */
+:root{--hb14-radius:18px;--hb14-gap:14px;--hb14-line:rgba(70,130,255,.16)}
+/* إيقاع المسافات */
+.container{margin-top:26px!important;margin-bottom:26px!important}
+@media(max-width:520px){.container{margin-top:20px!important;margin-bottom:20px!important}}
+.section-title,.hb9-head h2,.hb10-head h2{position:relative;padding-right:14px!important;line-height:1.35}
+.section-title:before,.hb9-head h2:before,.hb10-head h2:before{content:"";position:absolute;right:0;top:.18em;bottom:.18em;width:4px;border-radius:4px;background:linear-gradient(180deg,#2fe06b,#00a844)}
+.section-title{margin-bottom:16px!important}
+/* الهيرو */
+.hero{min-height:300px!important}
+.hero h1{letter-spacing:-1.2px!important;line-height:1.1!important}
+.hero p{max-width:34ch;margin-inline:auto!important}
+.hb14-cta{display:inline-flex;align-items:center;gap:8px;margin-top:14px;background:linear-gradient(120deg,#2fe06b,#00a844);color:#04180c!important;text-decoration:none;border-radius:999px;padding:12px 22px;font:900 .92rem Tahoma,sans-serif;box-shadow:0 14px 30px rgba(0,200,83,.32);transition:transform .16s ease,box-shadow .2s ease}
+.hb14-cta:hover{transform:translateY(-1px);box-shadow:0 18px 34px rgba(0,200,83,.4)}
+.hb14-cta svg{width:16px;height:16px}
+/* كروت الألعاب */
+.game-card{border-radius:var(--hb14-radius)!important;transition:transform .18s ease,box-shadow .22s ease,border-color .2s ease}
+.game-img{aspect-ratio:16/10;height:auto!important;width:100%;object-fit:cover!important}
+@media(min-width:700px){.game-img{aspect-ratio:16/9}}
+.game-info{padding:12px 12px 13px!important}
+.game-title{font-size:.92rem!important;line-height:1.4!important;margin-bottom:5px!important}
+.game-desc{font-size:.73rem!important;line-height:1.65!important;margin-bottom:10px!important}
+.download-btns{gap:8px!important}
+.download-btns .btn{min-height:46px!important;border-radius:12px!important}
+/* البحث والفلاتر */
+.hb-hdr-search input,#gameSearch{min-height:46px!important;border-radius:14px!important;font-size:.9rem!important}
+.filter-chip{min-height:40px;border-radius:12px!important;padding:8px 14px!important}
+/* الهيدر */
+header{padding-top:10px!important;padding-bottom:8px!important}
+header nav{gap:7px!important}
+header nav a,header nav button{padding:8px 13px!important}
+/* الفوتر */
+footer{margin-top:34px!important;padding:22px 5% 26px!important}
+.hb14-foot{max-width:1220px;margin:0 auto;display:grid;gap:14px;text-align:center}
+.hb14-foot-links{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;font:800 .78rem Tahoma,sans-serif}
+.hb14-foot-links a{color:#9db0d4!important;text-decoration:none;border-bottom:1px solid transparent;padding-bottom:2px}
+.hb14-foot-links a:hover{color:#fff!important;border-bottom-color:rgba(47,224,107,.6)}
+.hb14-foot-note{color:#7f95b5;font:700 .7rem Tahoma,sans-serif;line-height:1.8}
+@media(min-width:760px){.hb14-foot{grid-template-columns:1fr auto;text-align:start;align-items:center}.hb14-foot-links{justify-content:flex-end}}
+/* حالات موحّدة */
+.hb14-empty{display:grid;gap:6px;place-items:center;text-align:center;padding:22px 16px;border:1px dashed rgba(70,130,255,.3);border-radius:16px;color:#a8bad6;font:700 .82rem Tahoma,sans-serif;line-height:1.8}
+.hb14-empty b{color:#eaf1ff;font-size:.9rem}
+/* تفاصيل اللعبة */
+.hb-meta-grid>div{background:rgba(255,255,255,.03);border:1px solid rgba(70,130,255,.12);border-radius:12px;padding:9px 11px}
+.hb-extra-toggle{border-radius:11px!important;min-height:40px!important}
+/* سلاسة عامة */
+a,button,.btn,.filter-chip,.hb-tile,.game-card{transition:color .18s ease,background-color .18s ease,border-color .18s ease,transform .16s ease,box-shadow .2s ease}
+
+</style>
+<script id="hb14-script">
+/* ===== Hambooza 14: تفاصيل الواجهة — 2026-12-20 ===== */
+(function () {
+ 'use strict';
+ if (window.__hb14Loaded) return;
+ window.__hb14Loaded = 1;
+
+ function $(s, r) { return (r || document).querySelector(s); }
+ function el(t, cls, html) { var n = document.createElement(t); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; }
+
+ /* زر في الهيرو */
+ function heroCta() {
+  var hero = $('.hero .hb-hero-inner');
+  if (!hero || hero.querySelector('.hb14-cta')) return;
+  var a = el('a', 'hb14-cta');
+  a.href = '#games';
+  a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5h16v11H4z"/><path d="M8 12h3M9.5 10.5v3"/><path d="M15.5 11h.01M17.5 13h.01"/></svg><span>شوف الألعاب</span>';
+  hero.appendChild(a);
+ }
+
+ /* فوتر مرتب */
+ function footer() {
+  var f = document.querySelector('footer');
+  if (!f || f.dataset.hb14) return;
+  f.dataset.hb14 = '1';
+  var wrap = el('div', 'hb14-foot');
+  var links = el('div', 'hb14-foot-links');
+  [['#games', 'الألعاب'], ['#request', 'اطلب لعبة'], ['#site-news', 'الأخبار'], ['#about', 'عن المطور']].forEach(function (x) {
+   var a = el('a', '', x[1]);
+   a.href = x[0];
+   links.appendChild(a);
+  });
+  var note = el('div', 'hb14-foot-note', 'ألعاب حمبوظة · تحميل ألعاب الموبايل · مسابقة أسبوعية · دعم فني');
+  wrap.appendChild(links);
+  wrap.appendChild(note);
+  f.appendChild(wrap);
+ }
+
+ function run() { heroCta(); footer(); }
+ if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+ else run();
+ [600, 1500, 3000, 5000].forEach(function (t) { setTimeout(run, t); });
+
+ window.hb14 = { run: run };
+})();
+
+</script>
 </body></html>
