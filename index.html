@@ -5778,6 +5778,14 @@ html.hb13js .game-img[data-hb14-in]{opacity:1 !important;background-image:none !
 
  function translateAll(root) { walk(root || document.body, translateNode); }
 
+
+ function clearGoog() {
+  var past = 'expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
+  try { document.cookie = 'googtrans=;' + past; } catch (e) {}
+  try { document.cookie = 'googtrans=;' + past + ';domain=' + location.hostname; } catch (e) {}
+  try { document.cookie = 'googtrans=;' + past + ';domain=.' + location.hostname; } catch (e) {}
+ }
+
  function setDocLang(code) {
   try {
    document.documentElement.setAttribute('lang', code === 'ar' ? 'ar' : code);
@@ -5789,7 +5797,9 @@ html.hb13js .game-img[data-hb14-in]{opacity:1 !important;background-image:none !
   code = (code || 'ar').slice(0, 5);
   lang = (code === 'ar') ? 'ar' : code;
   applying = true;
+  clearGoog();
   setDocLang(lang);
+  setTimeout(function () { setDocLang(lang); }, 400);
   translateAll(document.body);
   var t = document.title, tt = tr(t);
   if (lang === 'en' && tt) { if (!STORE.has(document.documentElement)) STORE.set(document.documentElement, t); document.title = tt; }
@@ -5854,7 +5864,7 @@ html.hb13js .game-img[data-hb14-in]{opacity:1 !important;background-image:none !
   if (initial === 'ar') setDocLang('ar');
   else setLang(initial);
   /* ما نسمحش لجوجل يترجم فوق شغلنا */
-  if (initial === 'en' || initial === 'ar') { try { document.cookie = 'googtrans=/ar/ar;path=/'; } catch (e) {} }
+  clearGoog();
   /* النصوص اللي بتوصل متأخر */
   [1500, 4000, 8000].forEach(function (t) { setTimeout(function () { if (lang !== 'ar') translateAll(document.body); }, t); });
  }
