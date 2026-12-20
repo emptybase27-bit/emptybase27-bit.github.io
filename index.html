@@ -5065,8 +5065,8 @@ body{top:0!important}
  function boot() {
   mountButton();
   setInterval(mountButton, 2500);
-  if (document.readyState === 'complete') setTimeout(loadGt, 2500);
-  else window.addEventListener('load', function () { setTimeout(loadGt, 2500); });
+  if (document.readyState === 'complete') setTimeout(function(){},2500);
+  else window.addEventListener('load', function () { setTimeout(function(){},2500); });
  }
  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
  else boot();
@@ -5609,6 +5609,12 @@ html.hb13js .game-img[data-hb14-in]{opacity:1 !important;background-image:none !
  if (window.__hb15) return;
 
  var DICT = {
+  '🌐 اللغة': '🌐 Language',
+  'شارك': 'Share',
+  'ألعابي المفضلة': 'My favourites',
+  'هدية اليوم': 'Gift of the day',
+  'مسابقة أسبوعية': 'Weekly contest',
+  'تخطي إلى الألعاب': 'Skip to games',
   'الرئيسية': 'Home',
   'الألعاب': 'Games',
   'اطلب لعبة': 'Request a game',
@@ -5832,7 +5838,7 @@ html.hb13js .game-img[data-hb14-in]{opacity:1 !important;background-image:none !
   var b = e.target && e.target.closest ? e.target.closest('[data-lang]') : null;
   if (!b) return;
   var code = b.getAttribute('data-lang');
-  if (!code) return;
+  if (!code || (code !== 'ar' && code !== 'en')) return;
   e.preventDefault();
   e.stopImmediatePropagation();
   setLang(code === 'ar' ? 'ar' : (code === 'en' ? 'en' : code));
