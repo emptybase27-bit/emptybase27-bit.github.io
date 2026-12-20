@@ -5151,13 +5151,17 @@ function pollinationsUrl(prompt, model) {
    '?model=' + model + '&width=1024&height=1024&nologo=true&seed=' + seed;
 }
 function tryImage(src) {
-  return new Promise(function (resolve, reject) {
-   var img = new Image();
-   img.crossOrigin = 'anonymous';
-   var t = setTimeout(function () { reject(new Error('timeout')); }, 45000);
-   img.onload = function () { clearTimeout(t); if (img.naturalWidth > 64) resolve(img); else reject(new Error('tiny')); };
-   img.onerror = function () { clearTimeout(t); reject(new Error('img')); };
-   img.src = src;
+  var ctl = ('AbortController' in window) ? new AbortController() : null;
+  var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 45000);
+  return fetch(src, ctl ? { signal: ctl.signal } : {}).then(function (r) {
+   clearTimeout(timer);
+   var ct = String(r.headers.get('content-type') || '').toLowerCase();
+   if (!r.ok) throw new Error('status ' + r.status);
+   if (ct.indexOf('image/') !== 0 || ct.indexOf('svg') >= 0) throw new Error('not-image:' + ct);
+   return r.blob();
+  }).then(function (blob) {
+   if (!blob || blob.size < 8000) throw new Error('too-small');
+   return loadImage(URL.createObjectURL(blob), false);
   });
 }
 
