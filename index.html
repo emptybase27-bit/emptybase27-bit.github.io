@@ -6323,11 +6323,10 @@ html,body{max-width:100%;overflow-x:clip}
  html,body{overflow-x:visible}
  .filter-row{margin-inline:0;padding-inline:0;-webkit-mask-image:none;mask-image:none;flex-wrap:wrap !important;overflow:visible}
 }
-/* rows of like/comment buttons must never overlap */
-.game-card .hb-social-actions,.hb-social-actions{display:flex !important;flex-wrap:wrap !important;gap:8px !important;align-items:center !important}
-.hb-social-like,.hb-social-comments-toggle{width:auto !important;min-width:0 !important;flex:0 1 auto !important;max-width:none !important;white-space:nowrap}
-.hb-social-like span,.hb-social-comments-toggle span{white-space:nowrap}
-.game-card .download-btns .btn{white-space:nowrap;font-size:14px}
+
+/* keep like/comment buttons readable: wrap instead of squeezing */
+.game-card .hb-social-actions{flex-wrap:wrap !important;gap:8px !important;row-gap:8px !important}
+.game-card .hb-social-like,.game-card .hb-social-comments-toggle{flex:1 1 auto !important;min-width:110px !important;justify-content:center}
 
 </style>
 </body></html>
