@@ -5875,6 +5875,13 @@ html.hb13js .game-img[data-hb14-in]{opacity:1 !important;background-image:none !
 
  function setLang(code) {
   code = (code || 'ar').slice(0, 5);
+  /* الرجوع للعربي: إعادة تحميل نضيفة أضمن من استرجاع النصوص */
+  if (code === 'ar' && lang !== 'ar') {
+   try { localStorage.setItem('hb_lang', 'ar'); } catch (e) {}
+   try {
+    if (sessionStorage.getItem('hb_back') !== '1') { sessionStorage.setItem('hb_back', '1'); location.reload(); return 'ar'; }
+   } catch (e) {}
+  }
   lang = (code === 'ar') ? 'ar' : code;
   applying = true;
   clearGoog();
@@ -5940,6 +5947,7 @@ html.hb13js .game-img[data-hb14-in]{opacity:1 !important;background-image:none !
  }
 
  function boot() {
+  try { sessionStorage.removeItem('hb_back'); } catch (e) {}
   wrap();
   mo.observe(document.body, { childList: true, subtree: true, characterData: true });
   var saved = null;
