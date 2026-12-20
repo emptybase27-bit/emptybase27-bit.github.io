@@ -5773,7 +5773,26 @@ html.hb13js .game-img[data-hb14-in]{opacity:1 !important;background-image:none !
   'نجوم': 'Stars',
   'الكل +IOS': 'All +iOS',
   'متحرك': 'Animated',
-  'خلفيات': 'Backgrounds'
+  'خلفيات': 'Backgrounds',
+  'تيك توك محدث كل المميزات': 'TikTok Modded (all features)',
+  'لعبة من موقع حمبوظة، جاهزة للتحميل على الموبايل.': 'A Hambooza game, ready to download on mobile.',
+  'لعبه مسدسات على الموبايل': 'Mobile Gun Game',
+  'لعبه مسدسات 4K دقه عاليه فريمات قويه اونلاين واوف لاين': '4K shooter with high detail and strong frame rates, online and offline.',
+  'تاكسي إسكندرية للموبايل': 'Alexandria Taxi for Mobile',
+  'لعبة القيادة والتجول الشهيرة في شوارع إسكندرية، مطورة بالكامل للموبايل بواسطة حمبوظة!': 'The famous driving game in the streets of Alexandria, rebuilt for mobile by Hambooza!',
+  'جاتا 5 للموبايل': 'GTA 5 for Mobile',
+  'استمتع بتجربة جاتا 5 على الموبايل. تحميل اللعبة متاح لأجهزة أندرويد.': 'Play GTA 5 on mobile. Available to download for Android.',
+  'اهرب من المتاهة الصفراء واكتشف أسرار الباك رومز. نسخة للموبايل مقدمة من حمبوظة.': 'Escape the yellow maze and uncover the secrets of the Backrooms. Mobile version by Hambooza.',
+  'ماين كرافت مجانا موبايل': 'Minecraft Free for Mobile',
+  'استكشف عالم المكعبات وابنِ عالمك الخاص على الموبايل.': 'Explore the blocky world and build your own on mobile.',
+  'كاب كات برو': 'CapCut Pro',
+  'كب كات برو مجانا تطوير ادمن حمبوظه': 'CapCut Pro free, by the Hambooza admin',
+  'كب كات برو مجانا  تطوير ادمن حمبوظه': 'CapCut Pro free, by the Hambooza admin',
+  'لعبه من تطوير فريق العمل': 'A game built by the team',
+  'لعبة من تطوير فريق العمل': 'A game built by the team',
+  'الترتيب لسه فاضي الأسبوع ده': 'The leaderboard is still empty this week',
+  'اختار خلفية للموقع على مزاجك: خلفيات متحركة': 'Pick a site background that suits you: animated backgrounds',
+  'فيديوهات قصيرة من اختيارنا، بتلف على طول': 'Short videos we picked, looping'
  };
  (function () { for (var k in EXTRA_DICT) { if (!Object.prototype.hasOwnProperty.call(EXTRA_DICT, k)) continue; if (!DICT[k]) DICT[k] = EXTRA_DICT[k]; if (!(norm(EXTRA_DICT[k]) in REV)) REV[norm(EXTRA_DICT[k])] = k; } })();
  var ASTORE = new WeakMap();     // element -> {attr: original}
@@ -5795,6 +5814,8 @@ html.hb13js .game-img[data-hb14-in]{opacity:1 !important;background-image:none !
   if (m4) return m4[1] + ' likes';
   var m5 = /^(\d+) تحميل · (\d+) تقييم · (\d+) تعليق$/.exec(k);
   if (m5) return m5[1] + ' downloads · ' + m5[2] + ' ratings · ' + m5[3] + ' comments';
+  var mg = /^هدية النهاردة · (.+)$/.exec(k);
+  if (mg) return "Today's gift · " + mg[1].replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); });
   var ar2en = function (x) { return x.replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); }); };
   var m6 = /^([\u0660-\u0669\d]+)\s*تحميل$/.exec(k);
   if (m6) return ar2en(m6[1]) + ' downloads';
