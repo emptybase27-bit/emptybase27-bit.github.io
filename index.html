@@ -5907,17 +5907,12 @@ html.hb13js .game-img[data-hb14-in]{opacity:1 !important;background-image:none !
     sp.textContent = en + ' ';
     p.insertBefore(sp, p.firstChild);
    }
-   if (!p.hbWrap) {
-    for (var i = 0; i < p.childNodes.length; i++) {
-     var cn = p.childNodes[i];
-     if (cn.nodeType === 3) {
-      var w = document.createElement('span');
-      w.style.display = 'none';
-      p.insertBefore(w, cn);
-      w.appendChild(cn);
-      p.hbWrap = w;
-      break;
-     }
+   for (var i = p.childNodes.length - 1; i >= 0; i--) {
+    var cn = p.childNodes[i];
+    if (cn.nodeType === 3) {
+     if ((cn.nodeValue || '').replace(/\s/g, '')) { p.removeChild(cn); }
+    } else if (cn.nodeType === 1 && cn.id !== 'hb-en-tag' && cn.tagName !== 'IMG') {
+     cn.style.display = 'none';
     }
    }
   } else {
