@@ -4684,4 +4684,528 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 
 </script>
+<style id="hb11-style">
+/* ===== Hambooza 11/12 styles (2026-12-20) ===== */
+#hb11-lang-btn{border:1px solid rgba(70,130,255,.2)!important;background:rgba(8,18,40,.9)!important;color:#d7e3ff!important;border-radius:999px!important;padding:7px 12px!important;font:800 .78rem Tahoma,sans-serif!important;margin:0!important;display:inline-flex;align-items:center;gap:5px;cursor:pointer;line-height:1.5;white-space:nowrap}
+#hb11-lang-btn:hover{background:rgba(40,90,210,.3)!important;border-color:rgba(110,165,255,.55)!important;color:#fff!important}
+.hb11-ov{position:fixed;inset:0;z-index:2147483400;display:none;align-items:flex-end;justify-content:center;background:rgba(2,8,5,.86);backdrop-filter:blur(3px)}
+.hb11-ov.show{display:flex}
+.hb11-modal{width:min(560px,100%);max-height:88dvh;overflow:auto;background:linear-gradient(180deg,#08142c,#050d1e);border:1px solid rgba(70,130,255,.26);border-radius:20px 20px 0 0;padding:14px 14px calc(16px + env(safe-area-inset-bottom));box-shadow:0 -18px 50px rgba(0,0,0,.6);direction:rtl}
+@media(min-width:640px){.hb11-ov{align-items:center}.hb11-modal{border-radius:20px}}
+.hb11-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.hb11-head h3{margin:0;font-size:1rem;font-weight:900;color:#fff}
+.hb11-x{margin-inline-start:auto;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:#cfe0ff;width:32px;height:32px;border-radius:10px;font-size:1.15rem;line-height:1;cursor:pointer}
+.hb11-sub{margin:0 0 12px;color:#9db0d4;font:700 .74rem Tahoma,sans-serif;line-height:1.7}
+.hb11-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:520px){.hb11-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.hb11-lang{display:flex;flex-direction:column;gap:2px;align-items:flex-start;background:rgba(255,255,255,.04);border:1px solid rgba(70,130,255,.2);border-radius:12px;padding:10px 12px;color:#eaf1ff;cursor:pointer;text-align:start}
+.hb11-lang:hover{border-color:rgba(110,165,255,.55);background:rgba(47,123,255,.14)}
+.hb11-lang b{font:800 .86rem Tahoma,sans-serif;color:#fff}
+.hb11-lang small{font:700 .68rem Tahoma,sans-serif;color:#9db0d4}
+#hb11-toast{position:fixed;right:50%;transform:translateX(50%) translateY(14px);bottom:calc(96px + env(safe-area-inset-bottom));z-index:2147483500;background:rgba(12,26,18,.97);border:1px solid rgba(47,224,107,.45);color:#e8ffd9;padding:11px 16px;border-radius:14px;font:800 .8rem Tahoma,sans-serif;box-shadow:0 12px 30px rgba(0,0,0,.5);opacity:0;transition:opacity .25s,transform .25s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center}
+#hb11-toast.show{opacity:1;transform:translateX(50%) translateY(0)}
+/* صندوق الصورة */
+.hb12-card{padding:6px 6px 8px!important;max-width:min(78vw,300px)}
+.hb12-frame{position:relative;display:block;border-radius:12px;overflow:hidden;line-height:0;background:#0a1226}
+.hb12-img{display:block;width:100%;height:auto;border-radius:12px}
+.hb12-wm{position:absolute;left:8px;bottom:6px;font:800 11px/1 Arial,Helvetica,"Helvetica Neue",sans-serif;letter-spacing:1.6px;color:rgba(255,255,255,.58);text-shadow:0 1px 2px rgba(0,0,0,.6);pointer-events:none;user-select:none;-webkit-user-select:none}
+.hb12-state{font:700 .8rem Tahoma,sans-serif;color:#9db0d4;padding:8px 6px;line-height:1.7}
+.hb12-err{color:#ff9ba7}
+
+/* إخفاء شريط جوجل ترانسليت العلوي */
+.goog-te-banner-frame,iframe.goog-te-banner-frame,#goog-gt-tt,.goog-te-balloon-frame,.goog-tooltip,.goog-tooltip:hover{display:none!important}
+.skiptranslate iframe{display:none!important;visibility:hidden!important}
+body{top:0!important}
+.goog-text-highlight{background:none!important;box-shadow:none!important}
+#hb-gt-slot{position:absolute!important;left:-9999px!important;top:-9999px!important;height:0!important;overflow:hidden!important}
+
+</style>
+<script id="hb11-script">
+/* ===== Hambooza 11: ترجمة الموقع لأي لغة (جوجل ترانسليت) — 2026-12-20 ===== */
+(function () {
+ 'use strict';
+ if (window.__hb11Loaded) return;
+ window.__hb11Loaded = 1;
+
+ var SRC = 'ar';
+ var LANGS = [
+  { c: 'ar', ar: 'العربية', nat: 'العربية', rtl: 1 },
+  { c: 'en', ar: 'إنجليزي', nat: 'English' },
+  { c: 'fr', ar: 'فرنساوي', nat: 'Français' },
+  { c: 'de', ar: 'ألماني', nat: 'Deutsch' },
+  { c: 'es', ar: 'إسباني', nat: 'Español' },
+  { c: 'it', ar: 'إيطالي', nat: 'Italiano' },
+  { c: 'pt', ar: 'برتغالي', nat: 'Português' },
+  { c: 'ru', ar: 'روسي', nat: 'Русский' },
+  { c: 'tr', ar: 'تركي', nat: 'Türkçe' },
+  { c: 'hi', ar: 'هندي', nat: 'हिन्दी' },
+  { c: 'ur', ar: 'أوردو', nat: 'اردو', rtl: 1 },
+  { c: 'fa', ar: 'فارسي', nat: 'فارسی', rtl: 1 },
+  { c: 'id', ar: 'إندونيسي', nat: 'Bahasa Indonesia' },
+  { c: 'ms', ar: 'ماليزي', nat: 'Bahasa Melayu' },
+  { c: 'zh-CN', ar: 'صيني', nat: '中文' },
+  { c: 'ja', ar: 'ياباني', nat: '日本語' },
+  { c: 'ko', ar: 'كوري', nat: '한국어' },
+  { c: 'nl', ar: 'هولندي', nat: 'Nederlands' },
+  { c: 'sv', ar: 'سويدي', nat: 'Svenska' },
+  { c: 'pl', ar: 'بولندي', nat: 'Polski' },
+  { c: 'el', ar: 'يوناني', nat: 'Ελληνικά' },
+  { c: 'uk', ar: 'أوكراني', nat: 'Українська' },
+  { c: 'he', ar: 'عبري', nat: 'עברית', rtl: 1 },
+  { c: 'th', ar: 'تايلاندي', nat: 'ไทย' },
+  { c: 'vi', ar: 'فيتنامي', nat: 'Tiếng Việt' },
+  { c: 'bn', ar: 'بنجالي', nat: 'বাংলা' },
+  { c: 'ro', ar: 'روماني', nat: 'Română' },
+  { c: 'sw', ar: 'سواحيلي', nat: 'Kiswahili' }
+ ];
+ var INCLUDED = LANGS.map(function (l) { return l.c; }).join(',');
+
+ var DONE = {
+  en: 'Done — the site is in English now. You can switch any time from the 🌐 button at the top.',
+  fr: 'C’est fait — le site est en français. Tu peux changer à tout moment avec le bouton 🌐 en haut.',
+  de: 'Fertig — die Seite ist jetzt auf Deutsch. Du kannst jederzeit über die 🌐-Taste oben wechseln.',
+  es: 'Listo — el sitio está en español. Puedes cambiarlo cuando quieras con el botón 🌐 de arriba.',
+  it: 'Fatto — il sito è in italiano. Puoi cambiare quando vuoi dal pulsante 🌐 in alto.',
+  pt: 'Pronto — o site está em português. Podes mudar quando quiseres no botão 🌐 no topo.',
+  ru: 'Готово — сайт теперь на русском. Язык можно сменить кнопкой 🌐 вверху.',
+  tr: 'Tamam — site artık Türkçe. Üstteki 🌐 düğmesinden istediğin zaman değiştirebilirsin.',
+  hi: 'हो गया — साइट अब हिंदी में है। ऊपर 🌐 बटन से कभी भी बदल सकते हैं।',
+  ur: 'ہو گیا — سائٹ اب اردو میں ہے۔ اوپر 🌐 بٹن سے کبھی بھی بدل سکتے ہیں۔',
+  fa: 'انجام شد — سایت اکنون فارسی است. از دکمه 🌐 در بالا هر زمان میتوانید تغییر دهید.',
+  id: 'Selesai — situs sekarang dalam Bahasa Indonesia. Ganti kapan saja lewat tombol 🌐 di atas.',
+  ms: 'Selesai — laman kini dalam Bahasa Melayu. Tukar bila-bila masa melalui butang 🌐 di atas.',
+  'zh-CN': '已完成 — 网站现在是中文。随时可以用顶部的 🌐 按钮切换。',
+  ja: '完了しました — サイトは日本語になりました。上部の 🌐 ボタンでいつでも変更できます。',
+  ko: '완료 — 사이트가 한국어로 바뀌었습니다. 위쪽 🌐 버튼으로 언제든 변경할 수 있어요.',
+  nl: 'Klaar — de site staat nu in het Nederlands. Wisselen kan altijd met de 🌐-knop bovenaan.',
+  sv: 'Klart — sidan är nu på svenska. Du kan byta när som helst med 🌐-knappen högst upp.',
+  pl: 'Gotowe — strona jest teraz po polsku. Zmienisz język w każdej chwili przyciskiem 🌐 u góry.',
+  el: 'Έγινε — ο ιστότοπος είναι στα ελληνικά. Αλλάζετε γλώσσα από το κουμπί 🌐 πάνω.',
+  uk: 'Готово — сайт тепер українською. Змінити мову можна кнопкою 🌐 вгорі.',
+  he: 'בוצע — האתר עכשיו בעברית. אפשר להחליף שפה בכפתור 🌐 למעלה.',
+  th: 'เรียบร้อย — เว็บไซต์เป็นภาษาไทยแล้ว เปลี่ยนภาษาได้จากปุ่ม 🌐 ด้านบน',
+  vi: 'Xong — trang web đã chuyển sang tiếng Việt. Đổi ngôn ngữ bằng nút 🌐 ở trên.',
+  bn: 'সম্পন্ন — সাইটটি এখন বাংলায়। উপরের 🌐 বোতাম থেকে যেকোনো সময় বদলাতে পারেন।',
+  ro: 'Gata — site-ul este acum în română. Poți schimba oricând din butonul 🌐 de sus.',
+  sw: 'Tayari — tovuti sasa iko kwa Kiswahili. Badilisha wakati wowote kupitia kitufe cha 🌐 juu.'
+ };
+
+ var NAME_AR = {};
+ LANGS.forEach(function (l) { NAME_AR[l.c] = l.ar; });
+
+ function $(s, r) { return (r || document).querySelector(s); }
+ function el(t, cls, html) { var n = document.createElement(t); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; }
+ function norm(s) {
+  return String(s || '').toLowerCase()
+   .replace(/[\u064B-\u0652\u0640]/g, '')
+   .replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+   .replace(/[^\p{L}\p{N} ]+/gu, ' ').replace(/\s+/g, ' ').trim();
+ }
+
+ /* ---------- كشف اللغة المطلوبة ---------- */
+ var KEYS = [
+  ['ar', ['عربي', 'عربى', 'arabic', 'العربيه']],
+  ['en', ['انجليزي', 'انجليزى', 'انجليزيه', 'english', 'englesi', 'إنجليزي']],
+  ['fr', ['فرنساوي', 'فرنسي', 'فرنسيه', 'french', 'francais', 'français']],
+  ['de', ['الماني', 'المانيه', 'german', 'deutsch']],
+  ['es', ['اسباني', 'اسبانيه', 'spanish', 'espanol', 'español']],
+  ['it', ['ايطالي', 'ايطاليه', 'italian', 'italiano']],
+  ['pt', ['برتغالي', 'برتغاليه', 'portuguese', 'portugues']],
+  ['ru', ['روسي', 'روسيه', 'russian', 'русский']],
+  ['tr', ['تركي', 'تركيه', 'turkish', 'turkce']],
+  ['hi', ['هندي', 'هنديه', 'hindi', 'हिन्दी']],
+  ['ur', ['اوردو', 'اردو', 'urdu']],
+  ['fa', ['فارسي', 'فارسيه', 'persian', 'farsi']],
+  ['id', ['اندونيسي', 'اندونيسيا', 'indonesian']],
+  ['ms', ['ماليزي', 'malay', 'melayu']],
+  ['zh-CN', ['صيني', 'صينيه', 'chinese', '中文']],
+  ['ja', ['ياباني', 'يابانيه', 'japanese', '日本語']],
+  ['ko', ['كوري', 'كوريه', 'korean', '한국어']],
+  ['nl', ['هولندي', 'dutch', 'nederlands']],
+  ['sv', ['سويدي', 'swedish', 'svenska']],
+  ['pl', ['بولندي', 'polish', 'polski']],
+  ['el', ['يوناني', 'greek', 'greeklish']],
+  ['uk', ['اوكراني', 'ukrainian']],
+  ['he', ['عبري', 'عبريه', 'hebrew']],
+  ['th', ['تايلاندي', 'thai']],
+  ['vi', ['فيتنامي', 'vietnamese']],
+  ['bn', ['بنجالي', 'bengali']],
+  ['ro', ['روماني', 'romanian']],
+  ['sw', ['سواحيلي', 'swahili']]
+ ];
+ var CHANGE = ['خلي', 'خلى', 'غير', 'غيّر', 'حول', 'حوّل', 'بدل', 'بدّل', 'اعمل', 'عمل', 'تحويل', 'ترجم', 'translate', 'change', 'switch', 'make', 'set', 'turn', 'convert'];
+
+ function detectLang(q) {
+  var n = ' ' + norm(q) + ' ';
+  var code = '';
+  for (var i = 0; i < KEYS.length && !code; i++) {
+   for (var j = 0; j < KEYS[i][1].length; j++) {
+    var k = norm(KEYS[i][1][j]);
+    if (k && n.indexOf(k) >= 0) { code = KEYS[i][0]; break; }
+   }
+  }
+  if (!code) return null;
+  var wants = false;
+  for (var c = 0; c < CHANGE.length; c++) {
+   if (n.indexOf(norm(CHANGE[c])) >= 0) { wants = true; break; }
+  }
+  if (!wants && /\b(in|to|بال|ب)\s*$/.test('')) wants = false;
+  if (!wants && /بال(عربي|عربى|انجليزي|انجليزى|فرنساوي|فرنسي|الماني|اسباني|ايطالي|برتغالي|روسي|تركي|هندي|صيني|ياباني|كوري|هولندي|سويدي|بولندي|عبري|يوناني|فارسي|اوردو)/.test(n)) wants = true;
+  if (!wants && /^(english|french|arabic|spanish|german)$/.test(n.trim())) wants = true;
+  return wants ? code : null;
+}
+
+ /* ---------- محرك الترجمة ---------- */
+ var gtReady = false, pending = [];
+
+ function loadGt() {
+  if (window.__hbGtLoading || gtReady) return;
+  window.__hbGtLoading = 1;
+  if (!document.getElementById('hb-gt-slot')) {
+   var slot = el('div');
+   slot.id = 'hb-gt-slot';
+   slot.setAttribute('aria-hidden', 'true');
+   document.body.appendChild(slot);
+  }
+  window.hbGtInit = function () {
+   try {
+    new window.google.translate.TranslateElement({
+     pageLanguage: SRC,
+     includedLanguages: INCLUDED,
+     autoDisplay: false,
+     multilanguagePage: true
+    }, 'hb-gt-slot');
+   } catch (e) {}
+   var t = setInterval(function () {
+    if (document.querySelector('.goog-te-combo')) { gtReady = true; clearInterval(t); flush(); }
+   }, 400);
+   setTimeout(function () { clearInterval(t); flush(); }, 8000);
+  };
+  var s = el('script');
+  s.src = 'https://translate.google.com/translate_a/element.js?cb=hbGtInit';
+  s.async = true;
+  s.onerror = function () { flush(true); };
+  document.body.appendChild(s);
+ }
+ function flush(failed) {
+  var q = pending.slice();
+  pending = [];
+  q.forEach(function (fn) { try { fn(failed); } catch (e) {} });
+ }
+ function cookieSet(v) {
+  document.cookie = 'googtrans=' + v + ';path=/';
+  try { document.cookie = 'googtrans=' + v + ';path=/;domain=' + location.hostname; } catch (e) {}
+ }
+ function currentLang() {
+  var m = /googtrans=\/ar\/([^;]+)/.exec(document.cookie || '');
+  return m ? m[1] : 'ar';
+ }
+ function applyLang(code, done) {
+  if (code === 'ar') cookieSet('/ar/ar'); else cookieSet('/ar/' + code);
+  var combo = document.querySelector('.goog-te-combo');
+  if (combo) {
+   combo.value = code;
+   combo.dispatchEvent(new Event('change'));
+   try { document.documentElement.setAttribute('lang', code); } catch (e) {}
+   if (done) done(false);
+   return;
+  }
+  if (gtReady || window.google && window.google.translate) {
+   if (done) done(true);
+   return;
+  }
+  pending.push(function () {
+   var cb = document.querySelector('.goog-te-combo');
+   if (cb) {
+    cb.value = code;
+    cb.dispatchEvent(new Event('change'));
+    if (done) done(false);
+   } else if (done) done(true);
+  });
+  loadGt();
+ }
+ function setLang(code) {
+  return new Promise(function (resolve) {
+   applyLang(code, function (needsReload) {
+    if (needsReload) { location.reload(); return resolve('reload'); }
+    resolve('ok');
+   });
+  });
+ }
+ window.hbSetLang = setLang;
+ window.hbCurrentLang = currentLang;
+
+ /* ---------- زرار اللغة ---------- */
+ function toast(msg) {
+  var t = document.getElementById('hb11-toast');
+  if (!t) { t = el('div'); t.id = 'hb11-toast'; document.body.appendChild(t); }
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(function () { t.classList.remove('show'); }, 3200);
+ }
+ function sheet() {
+  var ov = document.getElementById('hb11-lang');
+  if (ov) return ov;
+  ov = el('div', 'hb11-ov'); ov.id = 'hb11-lang';
+  ov.innerHTML = '<div class="hb11-modal" role="dialog" aria-modal="true">' +
+   '<div class="hb11-head"><h3>🌐 لغة الموقع</h3><button type="button" class="hb11-x" data-hb11-close="1">&times;</button></div>' +
+   '<p class="hb11-sub">اختار اللغة اللي تحب تقرا الموقع بيها. الترجمة بتتم عن طريق جوجل.</p>' +
+   '<div class="hb11-grid">' + LANGS.map(function (l) {
+    return '<button type="button" class="hb11-lang" data-lang="' + l.c + '"><b>' + l.nat + '</b><small>' + l.ar + '</small></button>';
+   }).join('') + '</div></div>';
+  ov.addEventListener('click', function (e) { if (e.target === ov) closeSheet(); });
+  document.body.appendChild(ov);
+  ov.querySelectorAll('[data-lang]').forEach(function (b) {
+   b.onclick = function () {
+    var c = b.getAttribute('data-lang');
+    closeSheet();
+    if (c === currentLang()) { toast('الموقع بالفعل باللغة دي.'); return; }
+    toast(c === 'ar' ? 'برجّع الموقع للعربي...' : 'بترجم الصفحة...');
+    setLang(c);
+   };
+  });
+  return ov;
+ }
+ function openSheet() { sheet().classList.add('show'); document.documentElement.style.overflow = 'hidden'; }
+ function closeSheet() { var o = document.getElementById('hb11-lang'); if (o) o.classList.remove('show'); document.documentElement.style.overflow = ''; }
+ document.addEventListener('click', function (e) {
+  var c = e.target.closest && e.target.closest('[data-hb11-close]');
+  if (c) closeSheet();
+ });
+
+ function mountButton() {
+  if (document.getElementById('hb11-lang-btn')) return;
+  var nav = document.querySelector('header nav');
+  if (!nav) return;
+  var b = el('button', '', '🌐 اللغة');
+  b.type = 'button';
+  b.id = 'hb11-lang-btn';
+  b.onclick = openSheet;
+  var acc = document.getElementById('hb-account-trigger');
+  if (acc && acc.parentNode === nav) nav.insertBefore(b, acc);
+  else nav.appendChild(b);
+ }
+
+ /* ---------- المساعد: نفّذ طلب تغيير اللغة ---------- */
+ function botBubble(text) {
+  var box = document.getElementById('hb-ai-messages');
+  if (!box) return;
+  var d = el('div', 'hb-ai-msg hb-ai-bot');
+  d.textContent = text;
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+  try { if (window.hbAiThread) window.hbAiThread.save('assistant', text); } catch (e) {}
+ }
+ function typingBubble() {
+  var box = document.getElementById('hb-ai-messages');
+  if (!box) return null;
+  var d = el('div', 'hb-ai-msg hb-ai-bot hb-ai-typing');
+  d.textContent = '...';
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+  return d;
+ }
+ function userBubble(text) {
+  var box = document.getElementById('hb-ai-messages');
+  if (!box) return;
+  var d = el('div', 'hb-ai-msg hb-ai-user');
+  d.textContent = text;
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+  try { if (window.hbAiThread) window.hbAiThread.save('user', text); } catch (e) {}
+ }
+
+ document.addEventListener('submit', function (e) {
+  var form = e.target;
+  if (!form || form.id !== 'hb-ai-form') return;
+  var input = document.getElementById('hb-ai-input');
+  if (!input) return;
+  var q = String(input.value || '').trim();
+  if (!q) return;
+  var code = detectLang(q);
+  if (!code) return;
+  e.preventDefault();
+  e.stopPropagation();
+  if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+  input.value = '';
+  userBubble(q);
+  if (code === currentLang()) {
+   botBubble(code === 'ar'
+    ? 'الموقع عربي بالفعل. لو عايز لغة تانية اكتب مثلًا: خلي الموقع إنجليزي.'
+    : (DONE[code] || DONE.en));
+   return;
+  }
+  var typing = typingBubble();
+  setLang(code).then(function (r) {
+   if (r === 'reload') return;
+   setTimeout(function () {
+    if (typing && typing.parentNode) typing.parentNode.removeChild(typing);
+    var msg = DONE[code] || DONE.en;
+    if (code === 'ar') msg = 'تمام — الموقع رجع عربي. تقدر تغيّر اللغة في أي وقت من زرار 🌐 فوق.';
+    botBubble(msg);
+   }, 600);
+  });
+ }, true);
+
+ /* ---------- boot ---------- */
+ function boot() {
+  mountButton();
+  setInterval(mountButton, 2500);
+  if (document.readyState === 'complete') setTimeout(loadGt, 2500);
+  else window.addEventListener('load', function () { setTimeout(loadGt, 2500); });
+ }
+ if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+ else boot();
+
+ window.hb11 = { set: setLang, current: currentLang, open: openSheet, detect: detectLang };
+})();
+
+</script>
+<script id="hb12-script">
+/* ===== Hambooza 12: المساعد يعمل صور — Pollinations (مجاني، بدون مفتاح) ===== */
+(function () {
+ 'use strict';
+ if (window.__hb12Loaded) return;
+ window.__hb12Loaded = 1;
+
+ var VERB = /(اعمل|أعمل|ارسم|أرسم|صمم|ولّد|ولد|اصنع|أصنع|اعملي|ارسملي|generate|draw|create|make|imagine)/i;
+ var NOUN = /(صوره|صورة|صور|رسمه|رسمة|ايميج|إيميج|image|picture|pic|photo|artwork|art)/i;
+
+ function $(s, r) { return (r || document).querySelector(s); }
+ function el(t, cls, html) { var n = document.createElement(t); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; }
+
+ function wantsImage(q) {
+  var s = String(q || '');
+  return VERB.test(s) && NOUN.test(s);
+ }
+ function promptOf(q) {
+  var p = String(q || '');
+  p = p.replace(/^\s*(يا\s+)?(حمبوظه|حمبوزه|حمبوظة|مساعد|بوت)\s*/i, ' ');
+  p = p.replace(/(من فضلك|لو سمحت|please|for me)/gi, ' ');
+  p = p.replace(/(اعمل|أعمل|ارسم|أرسم|صمم|ولّد|ولد|اصنع|أصنع|اعملي|ارسملي|generate|draw|create|make|imagine)/gi, ' ');
+  p = p.replace(/(صوره|صورة|صور|رسمه|رسمة|ايميج|إيميج|image|picture|pic|photo|artwork|art)/gi, ' ');
+  p = p.replace(/(لي|لى|لنا)\b/g, ' ');
+  p = p.replace(/\b(of|a|an|the|me)\b/gi, ' ');
+  p = p.replace(/[،,.!?؟]+/g, ' ');
+  p = p.replace(/\s+/g, ' ').trim();
+  return p;
+}
+ function hasArabic(s) { return /[\u0600-\u06FF]/.test(String(s || '')); }
+ function translatePrompt(prompt) {
+  if (!hasArabic(prompt)) return Promise.resolve(prompt);
+  var u = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(prompt) + '&langpair=ar|en';
+  return fetch(u).then(function (r) { return r.ok ? r.json() : null; })
+   .then(function (d) {
+    var t = d && d.responseData ? String(d.responseData.translatedText || '') : '';
+    t = t.replace(/\s+/g, ' ').trim();
+    return (t && t.length > 1) ? t : prompt;
+   })
+   .catch(function () { return prompt; });
+ }
+ function imgUrl(prompt, seed) {
+  return 'https://image.pollinations.ai/prompt/' + encodeURIComponent(prompt) +
+   '?width=768&height=768&seed=' + seed + '&model=flux';
+ }
+ function botBubble(text) {
+  var box = document.getElementById('hb-ai-messages');
+  if (!box) return;
+  var d = el('div', 'hb-ai-msg hb-ai-bot');
+  d.textContent = text;
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+  try { if (window.hbAiThread) window.hbAiThread.save('assistant', text); } catch (e) {}
+ }
+ function userBubble(text) {
+  var box = document.getElementById('hb-ai-messages');
+  if (!box) return;
+  var d = el('div', 'hb-ai-msg hb-ai-user');
+  d.textContent = text;
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+  try { if (window.hbAiThread) window.hbAiThread.save('user', text); } catch (e) {}
+ }
+
+ function drawImage(prompt) {
+  var box = document.getElementById('hb-ai-messages');
+  if (!box) return;
+  var wrap = el('div', 'hb-ai-msg hb-ai-bot hb12-card');
+  wrap.innerHTML = '<div class="hb12-state">برسم الصورة… ثانية واحدة 🎨</div>';
+  box.appendChild(wrap);
+  box.scrollTop = box.scrollHeight;
+
+  var tries = 0;
+  function attempt() {
+   tries++;
+   var seed = Math.floor(Math.random() * 1000000);
+   var img = new Image();
+   img.className = 'hb12-img';
+   img.alt = prompt;
+   img.loading = 'eager';
+   img.decoding = 'async';
+   var done = false;
+   var timer = setTimeout(function () {
+    if (done) return;
+    done = true;
+    if (tries < 2) attempt(); else fail();
+   }, 45000);
+   img.onload = function () {
+    if (done) return;
+    done = true;
+    clearTimeout(timer);
+    wrap.innerHTML = '';
+    var frame = el('div', 'hb12-frame');
+    frame.appendChild(img);
+    var wm = el('div', 'hb12-wm', '7');
+    wm.setAttribute('aria-label', '7');
+    frame.appendChild(wm);
+    wrap.appendChild(frame);
+    box.scrollTop = box.scrollHeight;
+    try { if (window.hbAiThread) window.hbAiThread.save('assistant', 'دي الصورة اللي طلبتها: ' + prompt); } catch (e) {}
+   };
+   img.onerror = function () {
+    if (done) return;
+    done = true;
+    clearTimeout(timer);
+    if (tries < 2) { attempt(); return; }
+    fail();
+   };
+   img.src = imgUrl(prompt, seed);
+  }
+  function fail() {
+   wrap.innerHTML = '<div class="hb12-state hb12-err">مش قادر أعمل الصورة دلوقتي. جرّب تاني بعد شوية 🙏</div>';
+  }
+  translatePrompt(prompt).then(function (en) {
+   prompt = en;
+   attempt();
+  });
+}
+
+ document.addEventListener('submit', function (e) {
+  var form = e.target;
+  if (!form || form.id !== 'hb-ai-form') return;
+  var input = document.getElementById('hb-ai-input');
+  if (!input) return;
+  var q = String(input.value || '').trim();
+  if (!q || !wantsImage(q)) return;
+  e.preventDefault();
+  if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+  e.stopPropagation();
+  input.value = '';
+  userBubble(q);
+  var prompt = promptOf(q);
+  if (prompt.length < 2) {
+   botBubble('عايز أرسم إيه؟ اكتب مثلًا: اعمل صورة قطة سوداء على القمر.');
+   return;
+  }
+  botBubble('تمام، برسم «' + prompt + '» 🎨');
+  setTimeout(function () { drawImage(prompt); }, 350);
+ }, true);
+
+ window.hb12 = {
+  draw: function (p) { var x = promptOf(p) || p; drawImage(x); },
+  wants: wantsImage,
+  prompt: promptOf
+ };
+})();
+
+</script>
 </body></html>
