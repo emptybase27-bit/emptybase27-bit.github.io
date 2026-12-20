@@ -5766,6 +5766,16 @@ html.hb13js .game-img[data-hb14-in]{opacity:1 !important;background-image:none !
   for (var k in DICT) { if (!Object.prototype.hasOwnProperty.call(DICT, k)) continue; var v = DICT[k];
    if (typeof v === 'string' && v) { var nv = norm(v); if (!(nv in REV)) REV[nv] = k; } }
  })();
+ var EXTRA_DICT = {
+  'لا تقييمات': 'No ratings',
+  'أضف للمفضلة': 'Add to favourites',
+  'نقطة': 'pts',
+  'نجوم': 'Stars',
+  'الكل +IOS': 'All +iOS',
+  'متحرك': 'Animated',
+  'خلفيات': 'Backgrounds'
+ };
+ (function () { for (var k in EXTRA_DICT) { if (!Object.prototype.hasOwnProperty.call(EXTRA_DICT, k)) continue; if (!DICT[k]) DICT[k] = EXTRA_DICT[k]; if (!(norm(EXTRA_DICT[k]) in REV)) REV[norm(EXTRA_DICT[k])] = k; } })();
  var ASTORE = new WeakMap();     // element -> {attr: original}
  var lang = 'ar';
  var applying = false;
@@ -5785,6 +5795,9 @@ html.hb13js .game-img[data-hb14-in]{opacity:1 !important;background-image:none !
   if (m4) return m4[1] + ' likes';
   var m5 = /^(\d+) تحميل · (\d+) تقييم · (\d+) تعليق$/.exec(k);
   if (m5) return m5[1] + ' downloads · ' + m5[2] + ' ratings · ' + m5[3] + ' comments';
+  var ar2en = function (x) { return x.replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); }); };
+  var m6 = /^([\u0660-\u0669\d]+)\s*تحميل$/.exec(k);
+  if (m6) return ar2en(m6[1]) + ' downloads';
   var m2 = /^باقي\s+(\d+)\s*دقيقة$/.exec(k);
   if (m2) return m2[1] + 'm left';
   return null;
