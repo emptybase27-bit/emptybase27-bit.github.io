@@ -5636,6 +5636,7 @@ html.hb13js .game-img[data-hb14-in]{opacity:1 !important;background-image:none !
   'شوفها وحمّلها': 'View & download',
   'مفيش ألعاب في المفضلة لسه. اضغط القلب على أي لعبة.': 'No favourites yet. Tap the heart on any game.',
   'لسه مفيش نشاط الأسبوع ده. حمّل لعبة، قيّمها، أو اكتب تعليق — واللعبة اللي عليها أعلى نشاط تبقى لعبة الأسبوع وتتعلّق فوق.': 'No activity this week yet. Download a game, rate it or leave a comment. The game with the most activity becomes the game of the week and is pinned on top.',
+  'عالم الألعاب بتاعك بدأ هنا!': 'Your world of games starts here!',
   '🌐 اللغة': '🌐 Language',
   'شارك': 'Share',
   'ألعابي المفضلة': 'My favourites',
@@ -6038,6 +6039,12 @@ header nav{scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scroll-snap-t
 header nav::-webkit-scrollbar{display:none}
 header nav > *{scroll-snap-align:start;flex:0 0 auto;white-space:nowrap}
 header nav{ -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%)}
+
+/* على الموبايل الشريط بيلف سطرين بدل ما يتقطع */
+@media (max-width:520px){
+ header nav{flex-wrap:wrap !important;overflow:visible !important;row-gap:6px;-webkit-mask-image:none !important;mask-image:none !important;justify-content:center}
+ header nav > *{flex:0 0 auto}
+}
 
 </style>
 <script id="hb16-script">
